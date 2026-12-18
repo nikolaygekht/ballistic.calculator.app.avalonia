@@ -1,4 +1,4 @@
-<reticle name="EOTech Vudu HC3 (SFP at 8x, MOA)" size-x="42moa" size-y="32moa" zero-x="21moa" zero-y="13moa">
+<reticle name="EOTech Vudu HC3 (SFP at 8x, MOA)" size-x="42moa" size-y="32moa" zero-x="21moa" zero-y="13moa" description="EOTech Vudu HC3: duplex with four holdover bars (2/5/8.5/12.5 MOA); SFP, true at 8x. Load and zero not published. See VUDU-HC3.md.">
   <elements>
     <!-- 0.5 MOA illuminated centre dot -->
     <!-- horizontal: plain 0.25 MOA line, no graduation; heavy posts outboard of 16 MOA -->

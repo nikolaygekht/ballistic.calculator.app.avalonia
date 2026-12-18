@@ -34,7 +34,7 @@ ranges are in **yards**, unlike most of this folder.
 | Muzzle velocity | **2550 ft/s** |
 | Ballistic coefficient | **0.495** |
 | Sight height | **1.5 in** |
-| Zero | **not published** — see below |
+| Zero | **not published** — 100 yd by calculation, see below |
 | Focal plane | first (FFP) |
 | Library entry | none shipped — enter the designation load: **175 gr at 2550 ft/s** |
 
@@ -44,8 +44,9 @@ when the application labels these marks from your own trajectory they will not n
 
 **The zero is not published.** EOTech give bullet, weight, velocity, BC and sight height but no zero
 distance — and a zero is needed before any label means anything. With the ladder starting at 400 yd, 100 yd is
-the obvious candidate, but it is an inference. Whichever zero puts the labels on 400/500/600 yd is the one to
-use; if you establish it, record it here.
+the obvious candidate, and an engine run (2026-12-18) confirms it: with the printed load (0.495 taken as G1),
+the 1.5 in sight height and ICAO sea level, a **100 yd** zero labels the three marks **395 / 500 / 600 yd**.
+The reticle file records 100 yd.
 
 ## Two values not printed
 

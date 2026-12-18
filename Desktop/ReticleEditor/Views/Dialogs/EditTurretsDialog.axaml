@@ -1,0 +1,94 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:BallisticCalculator.Controls.Controls"
+        x:Class="ReticleEditor.Views.Dialogs.EditTurretsDialog"
+        Title="Turrets"
+        Width="480" Height="600"
+        MinWidth="420" MinHeight="460"
+        FontSize="{DynamicResource AppFontSize}"
+        WindowStartupLocation="CenterOwner"
+        CanResize="true">
+
+    <!-- The scope's turrets: the click values of the standard turrets and a custom vertical scale
+         (labeled marks, e.g. a range drum). Every value is optional; an empty one is not written to the file. -->
+    <Grid RowDefinitions="Auto,*,Auto" Margin="20">
+
+        <StackPanel Grid.Row="0" Spacing="4">
+            <TextBlock Text="Standard Turrets" FontWeight="SemiBold" FontSize="{DynamicResource AppFontSize}"
+                       Margin="0,0,0,2"/>
+
+            <Grid ColumnDefinitions="100,*">
+                <TextBlock Grid.Column="0" Text="V Click:" VerticalAlignment="Center"
+                           FontSize="{DynamicResource AppFontSize}"/>
+                <controls:MeasurementControl Grid.Column="1"
+                           x:Name="VerticalClickControl" x:FieldModifier="internal"
+                           FontSize="{DynamicResource AppFontSize}"/>
+            </Grid>
+
+            <Grid ColumnDefinitions="100,*">
+                <TextBlock Grid.Column="0" Text="H Click:" VerticalAlignment="Center"
+                           FontSize="{DynamicResource AppFontSize}"/>
+                <controls:MeasurementControl Grid.Column="1"
+                           x:Name="HorizontalClickControl" x:FieldModifier="internal"
+                           FontSize="{DynamicResource AppFontSize}"/>
+            </Grid>
+
+            <TextBlock Text="The angle of one click. The vertical click is also the click of the custom scale."
+                       Foreground="Gray" TextWrapping="Wrap"
+                       FontSize="{DynamicResource AppFontSize}"/>
+
+            <Separator/>
+
+            <TextBlock Text="Custom Vertical Scale" FontWeight="SemiBold" FontSize="{DynamicResource AppFontSize}"
+                       Margin="0,0,0,2"/>
+
+            <Grid ColumnDefinitions="100,*">
+                <TextBlock Grid.Column="0" Text="Name:" VerticalAlignment="Center"
+                           FontSize="{DynamicResource AppFontSize}"/>
+                <TextBox Grid.Column="1" x:Name="ScaleNameBox" x:FieldModifier="internal"
+                         FontSize="{DynamicResource AppFontSize}"/>
+            </Grid>
+
+            <Grid ColumnDefinitions="100,*">
+                <TextBlock Grid.Column="0" Text="Zero Mark:" VerticalAlignment="Center"
+                           FontSize="{DynamicResource AppFontSize}"/>
+                <ComboBox Grid.Column="1" x:Name="ZeroMarkCombo" x:FieldModifier="internal"
+                          HorizontalAlignment="Stretch"
+                          ToolTip.Tip="The mark the turret is set to when the weapon is zeroed; the marks' adjustments are counted from it"
+                          FontSize="{DynamicResource AppFontSize}"/>
+            </Grid>
+
+            <TextBlock Text="Marks:" Margin="0,4,0,0" FontSize="{DynamicResource AppFontSize}"/>
+        </StackPanel>
+
+        <DockPanel Grid.Row="1">
+            <WrapPanel DockPanel.Dock="Bottom" Margin="0,8,0,0" HorizontalAlignment="Left">
+                <Button Content="Add" x:Name="AddButton" x:FieldModifier="internal" Click="OnAdd"
+                        FontSize="{DynamicResource AppFontSize}" MinWidth="70" Margin="0,0,5,0"/>
+                <Button Content="Edit" x:Name="EditButton" x:FieldModifier="internal" Click="OnEdit"
+                        FontSize="{DynamicResource AppFontSize}" MinWidth="70" Margin="0,0,5,0"/>
+                <Button Content="Delete" x:Name="DeleteButton" x:FieldModifier="internal" Click="OnDelete"
+                        FontSize="{DynamicResource AppFontSize}" MinWidth="70" Margin="0,0,5,0"/>
+                <Button Content="Up" x:Name="UpButton" x:FieldModifier="internal" Click="OnMoveUp"
+                        FontSize="{DynamicResource AppFontSize}" MinWidth="60" Margin="0,0,5,0"/>
+                <Button Content="Down" x:Name="DownButton" x:FieldModifier="internal" Click="OnMoveDown"
+                        FontSize="{DynamicResource AppFontSize}" MinWidth="60"/>
+            </WrapPanel>
+
+            <ListBox x:Name="MarksList" x:FieldModifier="internal" SelectionMode="Single"
+                     FontSize="{DynamicResource AppFontSize}"/>
+        </DockPanel>
+
+        <StackPanel Grid.Row="2">
+            <TextBlock x:Name="ProblemsText" x:FieldModifier="internal"
+                       Foreground="Red" TextWrapping="Wrap" IsVisible="False"
+                       Margin="0,10,0,0"
+                       FontSize="{DynamicResource AppFontSize}"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Margin="0,20,0,0">
+                <Button Content="OK" Click="OnOK" Width="80" FontSize="{DynamicResource AppFontSize}"/>
+                <Button Content="Cancel" Click="OnCancel" Width="80" FontSize="{DynamicResource AppFontSize}"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

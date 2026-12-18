@@ -13,7 +13,9 @@
      within 0.1 mil of their drawn rows).
      The 10 and 20 mph wind holds of the etched christmas tree are NOT reproduced -
      no source publishes their positions. See the .md file. -->
-<reticle name="Leupold CMR-W 7.62 (mil, to the 20 mil mark)" size-x="42mrad" size-y="28mrad" zero-x="21mrad" zero-y="7mrad">
+<reticle name="Leupold CMR-W 7.62 (mil, to the 20 mil mark)" size-x="42mrad" size-y="28mrad" zero-x="21mrad" zero-y="7mrad" description="Leupold CMR-W 7.62 Illum. FFP: 300-1200 m ladder, Leupold's table for 175 gr at 2575 ft/s (no BC published), 50 m zero as Leupold state. Ammunition: M118LR, BC 0.495 G1 as printed for VUDU-SR2; marks checked by calculation. Sight height and twist assume an AR-10 (scope in AR rings, 1:10 RH). See LEUP-CMR-W762.md." sight-height="2.6in" zero-distance="50m">
+  <ammunition bullet-weight="175gr" ballistic-coefficient="0.495G1" muzzle-velocity="2575ft/s" bullet-diameter="0.308in" />
+  <rifling rifling-step="10in" direction="Right" />
   <elements>
     <!-- 1.00 mil medium arms, running off-frame past the 20 mil tick -->
     <reticle-line start-x="-21mrad" start-y="0mrad" end-x="-10.4mrad" end-y="0mrad" line-width="1mrad" line-color="black" />

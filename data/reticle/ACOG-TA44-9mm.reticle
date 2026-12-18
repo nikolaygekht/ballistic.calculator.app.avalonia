@@ -13,7 +13,8 @@
      where reading them as metres would imply a 20.8 in target - out by exactly the
      yard/metre ratio. 
      Trijicon publishes no load, muzzle velocity or zero for this reticle. -->
-<reticle name="ACOG TA44 1.5x16S RTR 9mm PCC" size-x="44moa" size-y="58moa" zero-x="22moa" zero-y="13moa">
+<reticle name="ACOG TA44 1.5x16S RTR 9mm PCC" size-x="44moa" size-y="58moa" zero-x="22moa" zero-y="13moa" description="Trijicon ACOG 1.5x16S RTR 9 mm PCC: 150-300 yd ladder. Load and zero not published; with the assumed load a 50 m zero puts the marks on 150-300 m (metres, not yards). Sight height assumes an ACOG on an M4-style flat-top. Ammunition: 9mm PMC 115gr (16in) library entry, an assumed carbine load. See ACOG-TA44-9mm.md." sight-height="2.4in" zero-distance="50m">
+  <ammunition bullet-weight="115gr" ballistic-coefficient="0.159G1" muzzle-velocity="1350ft/s" />
   <elements>
     <!-- RTR horseshoe: 18.1 MOA outer diameter, 1.0 MOA thick, 9.1 MOA gap at the bottom -->
     <reticle-path fill="false" line-width="1moa" color="black">

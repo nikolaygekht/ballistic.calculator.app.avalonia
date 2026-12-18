@@ -60,6 +60,7 @@ public partial class MainWindow : Window
 
         // Create empty reticle by default
         _currentReticle = new ReticleDefinition();
+        UpdateBdcDistancesAvailability();
         UpdateElementsList();
         ShowHighlightState();
 
@@ -88,6 +89,9 @@ public partial class MainWindow : Window
     /// <summary>True when the document holds changes that are not in a file.</summary>
     internal bool IsDirty => _isDirty;
 
+    /// <summary>The document being edited; for tests.</summary>
+    internal ReticleDefinition? CurrentReticle => _currentReticle;
+
     /// <summary>
     /// Asks the user what to do about unsaved changes. A property so tests can answer it — the production
     /// implementation is a modal window, which a headless run cannot dismiss.
@@ -102,6 +106,11 @@ public partial class MainWindow : Window
         // The property change rather than TextChanged: the routed event does not reach a control that is
         // not in a visual tree, which makes it untestable and is a fragile thing to depend on anyway.
         ReticleName.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == TextBox.TextProperty)
+                OnParameterFieldChanged();
+        };
+        ReticleDescription.PropertyChanged += (_, e) =>
         {
             if (e.Property == TextBox.TextProperty)
                 OnParameterFieldChanged();
@@ -128,6 +137,7 @@ public partial class MainWindow : Window
     private string FieldSnapshot() =>
         string.Join("|",
             ReticleName.Text,
+            ReticleDescription.Text ?? "",
             ReticleWidth.GetValue<AngularUnit>()?.ToString() ?? "",
             ReticleHeight.GetValue<AngularUnit>()?.ToString() ?? "",
             ZeroOffsetX.GetValue<AngularUnit>()?.ToString() ?? "",
@@ -413,6 +423,7 @@ public partial class MainWindow : Window
         _currentFileName = fileName;
 
         UpdateReticleControls();
+        UpdateBdcDistancesAvailability();
         UpdateElementsList();
         UpdateReticlePreview();
         UpdateElementButtonStates();
@@ -754,6 +765,86 @@ public partial class MainWindow : Window
 
     private void OnSetReticleParameters(object? sender, RoutedEventArgs e) => SetReticleParameters();
 
+    /// <summary>
+    /// Opens the zeroing data dialog (sight height, zero distance, vertical offset, rifling, ammunition). The
+    /// dialog writes into the reticle only on OK, so only OK dirties the document.
+    /// </summary>
+    private async void OnEditZeroingData(object? sender, RoutedEventArgs e)
+    {
+        _currentReticle ??= new ReticleDefinition();
+
+        var dialog = new Dialogs.EditZeroingDataDialog(_currentReticle, new Services.FileDialogService(this));
+        var result = await dialog.ShowDialog<bool?>(this);
+        if (result != true)
+        {
+            StatusArea.Text = "Zeroing parameters edit cancelled";
+            return;
+        }
+        if (!dialog.Changed)
+        {
+            StatusArea.Text = "Zeroing parameters unchanged";
+            return;
+        }
+
+        MarkDirty();
+        UpdateBdcDistancesAvailability();
+        UpdateOverlay();
+        StatusArea.Text = ShowBdcDistances.IsChecked == true && ShowBdcDistances.IsEnabled && _bdcDistanceProblem != null
+            ? "Zeroing parameters updated; " + _bdcDistanceProblem
+            : "Zeroing parameters updated";
+    }
+
+    private async void OnEditTurrets(object? sender, RoutedEventArgs e)
+    {
+        _currentReticle ??= new ReticleDefinition();
+
+        var dialog = new Dialogs.EditTurretsDialog(_currentReticle);
+        var result = await dialog.ShowDialog<bool?>(this);
+        if (result != true)
+        {
+            StatusArea.Text = "Turrets edit cancelled";
+            return;
+        }
+        if (!dialog.Changed)
+        {
+            StatusArea.Text = "Turrets unchanged";
+            return;
+        }
+
+        MarkDirty();
+        StatusArea.Text = "Turrets updated";
+    }
+
+    /// <summary>
+    /// Why the last overlay could not show BDC distances although they were asked for, or null when it
+    /// showed them (or they were not asked for).
+    /// </summary>
+    private string? _bdcDistanceProblem;
+
+    /// <summary>
+    /// The BDC distances need the zeroing parameters, so the checkbox is available only when they are set;
+    /// its tooltip says what is missing.
+    /// </summary>
+    private void UpdateBdcDistancesAvailability()
+    {
+        var missing = _currentReticle == null ? "BDC distances need a reticle"
+                                              : Utilities.BdcDistanceCalculator.MissingDataText(_currentReticle);
+        ShowBdcDistances.IsEnabled = missing == null;
+        ToolTip.SetTip(ShowBdcDistances, missing ?? BdcDistancesTip);
+    }
+
+    private const string BdcDistancesTip =
+        "Labels each BDC mark with the range it lands on instead of its drop, computed from the zeroing parameters in the ICAO standard atmosphere";
+
+    private void OnToggleBdcDistances(object? sender, RoutedEventArgs e)
+    {
+        UpdateOverlay();
+        if (ShowBdcDistances.IsChecked != true)
+            StatusArea.Text = "BDC distances hidden";
+        else
+            StatusArea.Text = _bdcDistanceProblem ?? "BDC distances shown (ICAO standard atmosphere, no wind)";
+    }
+
     /// <summary>Commits the parameter fields into the document — what the <b>Set</b> button does.</summary>
     internal void SetReticleParameters()
     {
@@ -771,6 +862,11 @@ public partial class MainWindow : Window
 
         // Update name
         _currentReticle.Name = ReticleName.Text;
+
+        // Update description; blank is null, so nothing is written to the file
+        _currentReticle.Description = string.IsNullOrWhiteSpace(ReticleDescription.Text)
+            ? null
+            : ReticleDescription.Text.Trim();
 
         // Update size
         var width = ReticleWidth.GetValue<AngularUnit>();
@@ -804,6 +900,7 @@ public partial class MainWindow : Window
         if (_currentReticle == null)
         {
             ReticleName.Text = "";
+            ReticleDescription.Text = "";
             ReticleWidth.SetValue(new Measurement<AngularUnit>(0, AngularUnit.Mil));
             ReticleHeight.SetValue(new Measurement<AngularUnit>(0, AngularUnit.Mil));
             ZeroOffsetX.SetValue(new Measurement<AngularUnit>(0, AngularUnit.Mil));
@@ -816,6 +913,7 @@ public partial class MainWindow : Window
 
         // Update name
         ReticleName.Text = _currentReticle.Name ?? "";
+        ReticleDescription.Text = _currentReticle.Description ?? "";
 
         // Update size - keep 0,0 if not set in loaded file
         if (_currentReticle.Size != null)
@@ -900,11 +998,19 @@ public partial class MainWindow : Window
         }
 
         var overlayElements = new ReticleElementsCollection();
+        _bdcDistanceProblem = null;
 
         // Add BDC visualization
         if (_currentReticle.BulletDropCompensator.Count > 0)
         {
             var selectedItem = ReticleItems.SelectedItem;
+
+            Utilities.BdcDistanceCalculator.Result? distances = null;
+            if (ShowBdcDistances.IsChecked == true && ShowBdcDistances.IsEnabled)
+            {
+                distances = Utilities.BdcDistanceCalculator.Calculate(_currentReticle);
+                _bdcDistanceProblem = distances.Problem;
+            }
 
             foreach (var bdc in _currentReticle.BulletDropCompensator)
             {
@@ -922,7 +1028,12 @@ public partial class MainWindow : Window
                     LineWidth = null
                 });
 
-                // Draw text label with drop value
+                // Draw text label: the range the mark lands on when asked for and known, the drop value otherwise
+                var distance = distances?.DistanceOf(bdc);
+                var label = distance != null
+                    ? Utilities.BdcDistanceCalculator.Format(distance.Value)
+                    : bdc.Position.Y.ToString();
+
                 overlayElements.Add(new ReticleText
                 {
                     Position = new ReticlePosition(
@@ -930,7 +1041,7 @@ public partial class MainWindow : Window
                         bdc.Position.Y - bdc.TextHeight / 2),
                     Color = color,
                     TextHeight = bdc.TextHeight,
-                    Text = bdc.Position.Y.ToString()
+                    Text = label
                 });
             }
         }

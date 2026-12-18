@@ -1,4 +1,4 @@
-<reticle name="MOA grid, 1 MOA graduation (MILDOT field of view)" size-x="12mrad" size-y="12mrad" zero-x="6mrad" zero-y="6mrad">
+<reticle name="MOA grid, 1 MOA graduation (MILDOT field of view)" size-x="12mrad" size-y="12mrad" zero-x="6mrad" zero-y="6mrad" description="MOA crosshair with 1 MOA hashes to +-14 MOA, on the Mil-Dot field of view; geometric, load-independent. See MOA-GRID.md.">
   <elements>
     <!-- field boundary and the fine cross -->
     <reticle-circle center-x="0moa" center-y="0moa" radius="20.62moa" fill="false" line-width="0.34moa" color="black" />

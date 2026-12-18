@@ -20,7 +20,23 @@
      Layout follows the canonical PSO-1 drawing; the circle is the drawn field boundary,
      not an etched element: it is sized to enclose the etching, while the real 6 deg field is
      50 ths in radius. -->
-<reticle name="PSO-1 (LPS ball, thousandths)" size-x="79ths" size-y="79ths" zero-x="39.5ths" zero-y="39.5ths">
+<reticle name="PSO-1 (LPS ball, thousandths)" size-x="79ths" size-y="79ths" zero-x="39.5ths" zero-y="39.5ths" description="PSO-1 (SVD) in Soviet thousandths, zeroed at 100 m with the drum at 1; 0.5 ths clicks. Drum 1-10 (100-1000 m) computed for the load below and rounded to whole clicks, 10 set to the real 15 ths. The three lower chevrons are 1100/1200/1300 m holds with the drum at 10 (1000 m); 57-N-323S LPS ball. See PSO-1.md." sight-height="65mm" zero-distance="100m" vertical-click="0.5ths" horizontal-click="0.5ths">
+  <ammunition bullet-weight="9.6g" ballistic-coefficient="0.4G1" muzzle-velocity="830m/s" bullet-diameter="7.92mm" bullet-length="36.8mm" />
+  <rifling rifling-step="320mm" direction="Right" />
+  <vertical-scale name="Range drum, hundreds of metres" zero-mark="1">
+    <marks>
+      <turret-mark name="1" angle="0ths" />
+      <turret-mark name="2" angle="0.5ths" />
+      <turret-mark name="3" angle="1.5ths" />
+      <turret-mark name="4" angle="2.5ths" />
+      <turret-mark name="5" angle="3.5ths" />
+      <turret-mark name="6" angle="5ths" />
+      <turret-mark name="7" angle="7ths" />
+      <turret-mark name="8" angle="9ths" />
+      <turret-mark name="9" angle="11.5ths" />
+      <turret-mark name="10" angle="15ths" />
+    </marks>
+  </vertical-scale>
   <elements>
     <reticle-circle center-x="0ths" center-y="0ths" radius="38.5ths" fill="false" line-width="0.2ths" color="black" />
     <reticle-line start-x="-11.98ths" start-y="0ths" end-x="-31.81ths" end-y="0ths" line-width="0.4ths" line-color="black" />

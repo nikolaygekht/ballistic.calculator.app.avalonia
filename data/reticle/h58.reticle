@@ -1,4 +1,4 @@
-<reticle name="H58-style grid, high-mag view (mrad)" size-x="21mrad" size-y="21mrad" zero-x="10.5mrad" zero-y="8.5mrad">
+<reticle name="H58-style grid, high-mag view (mrad)" size-x="21mrad" size-y="21mrad" zero-x="10.5mrad" zero-y="8.5mrad" description="H58-style dense mrad grid with a christmas tree, high-magnification view; geometric, load-independent. See H58.md.">
   <elements>
     <reticle-line start-x="-10.5mrad" start-y="0mrad" end-x="10.5mrad" end-y="0mrad" line-width="0.055mrad" line-color="black" />
     <reticle-line start-x="0mrad" start-y="0mrad" end-x="0mrad" end-y="8.5mrad" line-width="0.055mrad" line-color="black" />

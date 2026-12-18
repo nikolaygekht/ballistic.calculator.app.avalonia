@@ -1,4 +1,4 @@
-<reticle name="Mil-Dot Reticle" size-x="12mrad" size-y="12mrad" zero-x="6mrad" zero-y="6mrad">
+<reticle name="Mil-Dot Reticle" size-x="12mrad" size-y="12mrad" zero-x="6mrad" zero-y="6mrad" description="Mil-Dot in true milliradians, dots on whole mrad; geometric, load-independent. See MILDOT.md.">
   <elements>
     <reticle-circle center-x="0mrad" center-y="0mrad" radius="6mrad" line-width="0.01mrad" color="black" />
     <reticle-line start-x="-5mrad" start-y="0mrad" end-x="5mrad" end-y="0mrad" line-width="0.01mrad" line-color="black" />

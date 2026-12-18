@@ -11,7 +11,9 @@
      horizontal hash axis and its vertical ladder agree to 0.6%).
      The 5/10/15/20 mph wind holds of the etched christmas tree are NOT reproduced
      here - no source publishes their positions. See the .md file. -->
-<reticle name="Leupold CMR-W 5.56 (mil, to the 20 mil mark)" size-x="42mrad" size-y="22mrad" zero-x="21mrad" zero-y="7mrad">
+<reticle name="Leupold CMR-W 5.56 (mil, to the 20 mil mark)" size-x="42mrad" size-y="22mrad" zero-x="21mrad" zero-y="7mrad" description="Leupold CMR-W 5.56 Illum. FFP: 300-900 m ladder, Leupold's table for 62 gr. 50 m zero as Leupold state, checked by calculation with XM855 (20 in barrel). Sight height and twist assume a standard M4 (scope in AR rings, 1:7 RH). See LEUP-CMR-W556.md." sight-height="2.6in" zero-distance="50m">
+  <rifling rifling-step="7in" direction="Right" />
+  <ammunition bullet-weight="62gr" ballistic-coefficient="0.151G7" muzzle-velocity="3050ft/s" bullet-diameter="0.224in" bullet-length="0.92in" />
   <elements>
     <!-- 1.00 mil medium arms, running off-frame past the 20 mil tick -->
     <reticle-line start-x="-21mrad" start-y="0mrad" end-x="-10.4mrad" end-y="0mrad" line-width="1mrad" line-color="black" />

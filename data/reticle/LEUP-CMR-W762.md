@@ -25,24 +25,27 @@ and 8×, which is its own way of saying no single frame is the whole reticle.
 |---|---|
 | Cartridge | 7.62 / .308, 175 gr |
 | Muzzle velocity | 2575 ft/s |
-| Zero to use here | **100 m** — see below |
+| Zero to use here | **50 m** — Leupold's own, confirmed by calculation; see below |
 | Focal plane | first (FFP) |
 | Sight height | not published by Leupold |
 | Atmosphere | not published by Leupold |
-| Library entry | none shipped — enter the designation load: **175 gr at 2575 ft/s** |
+| Library entry | none shipped — the reticle file carries **M118LR: 175 gr, 0.495 G1, 2575 ft/s** (the BC EOTech print for M118LR on [VUDU-SR2](VUDU-SR2.md)) |
 | Leupold's stated basis | a 175 gr round at 2575 ft/s with a **50 m zero** |
 
-### The zero: 50 m published, 100 m in practice
+### The zero: 50 m, as Leupold publish
 
-Leupold states a **50 m zero**. Tested in this application the ladder matches at a **100 m zero**, so
-100 m is what to enter.
+Leupold states a **50 m zero**. An earlier version of this note said the ladder matches at 100 m instead.
+An engine run (2026-12-18) says otherwise. With M118LR — 175 gr, **0.495 G1** (the BC EOTech print for
+M118LR on [VUDU-SR2](VUDU-SR2.md)), at Leupold's 2575 ft/s — a **2.6 in** sight height (an AR-10 with the
+scope in AR rings) and ICAO sea level, the ten marks label:
 
-This is the **same discrepancy as [LEUP-CMR-W556](LEUP-CMR-W556.md)**, which also lines up at 100 m
-rather than the 50 m Leupold publishes. Two different cartridges, two different ladders, the same
-offset — so it is systematic rather than a coincidence of one load, and it suggests Leupold's "50 metre
-zero" describes how the reticle is meant to be set up on the rifle rather than the line the drop table
-was computed from. Leupold publishes neither sight height nor atmosphere, so it cannot be settled from
-the sheet. What is settled is which zero makes the labels land on the etched ranges.
+| Zero | 300 … 1200 m marks |
+|---|---|
+| 100 m | 280 / 382 / 481 / 580 / 677 / 775 / 874 / 973 / 1074 / 1176 m |
+| **50 m** | **302 / 401 / 497 / 594 / 691 / 787 / 884 / 982 / 1082 / 1183 m** |
+
+At 50 m every mark is within 1.5 % of its range. So 50 m is what to enter, and the same holds for
+[LEUP-CMR-W556](LEUP-CMR-W556.md).
 
 ## The marks
 

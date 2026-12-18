@@ -16,7 +16,7 @@ WinForms application; that application is archived and is **not** a reference fo
   - Provides generic `Measurement<T>` struct where T is a unit enum (DistanceUnit, VelocityUnit, WeightUnit, etc.)
   - Static method: `Measurement<T>.GetUnitNames()` returns `Tuple<T, string>[]` for populating unit lists
 
-- **BallisticCalculator** (NuGet **1.1.13**; the `PackageReference`s pin exact versions, they are not ranges):
+- **BallisticCalculator** (NuGet **1.1.14.1**; the `PackageReference`s pin exact versions, they are not ranges):
   Core ballistic calculation library.
   Source at `/mnt/d/develop/components/BusinessSpecificComponents/BallisticCalculator.Net/`.
   - Provides `BallisticCoefficient` struct, `DragTableId` enum, and the calculation engine.
@@ -47,6 +47,17 @@ WinForms application; that application is archived and is **not** a reference fo
     `TrajectoryCannotBeCalculatedException` (the numbers do not integrate — a zero BC, weight or muzzle
     velocity). Both derive from `InvalidOperationException`, so catch them **before** any broader handler.
     Mapped to user-facing sentences in `ShotCalculator.Explain`; everything else keeps its stack trace.
+  - **Reticle zeroing data (1.1.14):** `ReticleDefinition` has optional `Description`, `SightHeight`,
+    `ZeroDistance`, `VerticalOffset` (+ up), `Ammunition`, `Rifling` — `null` when absent and not written to
+    the file; informational only (drawing never reads them). Edited in ReticleEditor (`EditZeroingDataDialog`).
+  - **Turrets are a reticle property (1.1.14.1):** `ReticleDefinition` has optional `VerticalClick` /
+    `HorizontalClick` (the scope's standard turrets) and `VerticalScale` / `HorizontalScale` (`TurretScale`:
+    name, zero mark, labeled `TurretMark`s; `ToAdjustment`/`ToSetting`, no interpolation between marks).
+    `Sight` no longer has scales; its clicks are the fallback when no reticle sets its own. Edited in
+    ReticleEditor (`EditTurretsDialog`: both clicks and the custom vertical scale). The calculator still
+    takes the clicks from the rifle — moving them to the selected reticle is pending.
+  - **Also in 1.1.14, not used by the app yet:** absolute muzzle velocity / distance / wind errors in
+    `HitProbabilityParameters` (`HitProbabilityErrorMode` switches).
   - **`MilDotReticle`** is built in **milliradians** (12 mrad across, zero at 6 mrad, marks on whole mrad) —
     note `AngularUnit.Mil` is the military mil, 1/6400 of a circle, and ~1.9 % off a milliradian.
   - Consult the `ballistic-calculator` skill before using this API; it describes the **1.1.13+** surface,

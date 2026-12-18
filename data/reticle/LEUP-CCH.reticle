@@ -1,4 +1,4 @@
-<reticle name="Leupold FFP CCH (Mark 5HD, mil)" size-x="15mrad" size-y="25mrad" zero-x="7.5mrad" zero-y="4mrad">
+<reticle name="Leupold FFP CCH (Mark 5HD, mil)" size-x="15mrad" size-y="25mrad" zero-x="7.5mrad" zero-y="4mrad" description="Leupold FFP CCH (Mark 5HD): mrad grid with a twenty-row christmas tree; geometric, load-independent. See LEUP-CCH.md.">
   <elements>
     <!-- horizontal axis, graduated every 0.25 mil: 0.50 mil hashes on whole mils, 0.40 on halves, 0.25 on quarters -->
     <reticle-line start-x="-0.25mrad" start-y="-0.125mrad" end-x="-0.25mrad" end-y="0.125mrad" line-width="0.04mrad" line-color="black" />

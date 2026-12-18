@@ -1,4 +1,4 @@
-<reticle name="German #4" size-x="60moa" size-y="60moa" zero-x="30moa" zero-y="30moa">
+<reticle name="German #4" size-x="60moa" size-y="60moa" zero-x="30moa" zero-y="30moa" description="German #4: classic European hunting picture, heavy posts and a fine crosshair; no BDC marks. See GERMAN4.md.">
   <elements>
     <reticle-circle center-x="0moa" center-y="0moa" radius="30moa" fill="false" line-width="0.3moa" color="black" />
     <reticle-line start-x="-30moa" start-y="0moa" end-x="30moa" end-y="0moa" line-width="0.3moa" line-color="black" />

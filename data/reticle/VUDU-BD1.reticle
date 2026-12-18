@@ -1,4 +1,4 @@
-<reticle name="EOTech Vudu BD1 (SFP, MOA)" size-x="30moa" size-y="30moa" zero-x="15moa" zero-y="15moa">
+<reticle name="EOTech Vudu BD1 (SFP, MOA)" size-x="30moa" size-y="30moa" zero-x="15moa" zero-y="15moa" description="EOTech Vudu X BD1: wide duplex with four holdover circles (2/4/6/8 MOA); SFP. Load and zero not published. See VUDU-BD1.md.">
   <elements>
     <!-- 20 MOA open centre: heavy posts start at 10 MOA on all four arms -->
     <reticle-line start-x="-10moa" start-y="0moa" end-x="10moa" end-y="0moa" line-width="0.25moa" line-color="black" />

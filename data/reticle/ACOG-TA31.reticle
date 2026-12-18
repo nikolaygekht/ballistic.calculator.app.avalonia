@@ -3,7 +3,9 @@
      shoulders) at 300 m; the lines below are 400..800 m, each 19 in wide at its
      own range. Ladder computed for M855 62gr, BC 0.151 G7, 3050 fps (20" barrel), 1:7 RH,
      2.4 in sight height, ICAO sea level, 100 m zero. -->
-<reticle name="TA31-style 5.56 chevron BDC" size-x="16moa" size-y="40moa" zero-x="8moa" zero-y="4moa">
+<reticle name="TA31-style 5.56 chevron BDC" size-x="16moa" size-y="40moa" zero-x="8moa" zero-y="4moa" description="Trijicon TA31 (ACOG 4x32) 5.56 chevron BDC: 300-800 m holds for M855 62 gr at 3050 ft/s (20 in barrel), 100 m zero. See ACOG-TA31.md." sight-height="2.4in" zero-distance="100m">
+  <ammunition bullet-weight="62gr" ballistic-coefficient="0.151G7" muzzle-velocity="3050ft/s" bullet-diameter="0.224in" bullet-length="0.92in" />
+  <rifling rifling-step="7in" direction="Right" />
   <elements>
     <reticle-path fill="true" color="red">
       <elements>

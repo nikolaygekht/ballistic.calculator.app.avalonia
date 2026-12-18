@@ -1,4 +1,4 @@
-<reticle name="EOTech Vudu MD2 (FFP, MOA)" size-x="80moa" size-y="80moa" zero-x="40moa" zero-y="40moa">
+<reticle name="EOTech Vudu MD2 (FFP, MOA)" size-x="80moa" size-y="80moa" zero-x="40moa" zero-y="40moa" description="EOTech Vudu MD2 (FFP): plain MOA crosshair, 1 MOA graduation to +-30; a measuring reticle. See VUDU-MD2.md.">
   <elements>
     <!-- fine crosshair, 0.2 MOA lines, graduated every 1 MOA to 30 MOA -->
     <reticle-line start-x="-30moa" start-y="0moa" end-x="30moa" end-y="0moa" line-width="0.2moa" line-color="red" />

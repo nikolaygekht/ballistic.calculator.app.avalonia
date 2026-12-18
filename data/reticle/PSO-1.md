@@ -45,6 +45,23 @@ Recomputing the load puts those three holds at **3.166 / 6.719 / 10.654 ths** ag
 **3.162 / 6.714 / 10.647** — agreement to five thousandths of a thousandth, which is what identifies
 the load and the drum setting together. Read at any other drum setting the spacing does not fit.
 
+## The drum
+
+The reticle file carries the scope's turrets: **0.5 ths** clicks on both turrets and the elevation drum as a
+custom vertical scale, marks **1 … 10** for 100 … 1000 m, zero mark **1**. No drum table was found, so the
+angles are this file's load (above) computed from the 100 m zero, rounded to whole 0.5 ths clicks, with
+mark 10 set to the real drum's **15 ths** (30 clicks) instead of the computed 14.0:
+
+| Mark | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Computed, ths | 0 | 0.51 | 1.35 | 2.39 | 3.63 | 5.09 | 6.82 | 8.86 | 11.26 | 14.03 |
+| **In the file, ths** | 0 | 0.5 | 1.5 | 2.5 | 3.5 | 5 | 7 | 9 | 11.5 | **15** |
+| Lands at, m | 100 | 199 | 316 | 410 | 491 | 595 | 710 | 807 | 910 | 1032 |
+
+The rounding moves a mark by at most a quarter of a thousandth, up to ~16 m of range in the flat part of the
+trajectory. The extra thousandth at 10 is about 1.05 m of height at 1000 m and, with this load, moves the
+range the main chevron is zeroed for from 1000 m to about 1032 m.
+
 ## In the app
 
 The *Far BDC* overlay labels marks from your *current* solution, so there are two ways to see this:

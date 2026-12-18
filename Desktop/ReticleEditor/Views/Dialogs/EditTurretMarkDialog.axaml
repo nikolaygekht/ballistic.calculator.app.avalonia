@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:BallisticCalculator.Controls.Controls"
+        x:Class="ReticleEditor.Views.Dialogs.EditTurretMarkDialog"
+        Title="Turret Mark"
+        Width="380" Height="170"
+        MinWidth="320" MinHeight="160"
+        FontSize="{DynamicResource AppFontSize}"
+        WindowStartupLocation="CenterOwner"
+        CanResize="true">
+
+    <!-- One mark of the custom vertical turret scale: the label printed on the turret and its angle. -->
+    <StackPanel Margin="20" Spacing="4">
+        <Grid ColumnDefinitions="100,*">
+            <TextBlock Grid.Column="0" Text="Label:" VerticalAlignment="Center"
+                       FontSize="{DynamicResource AppFontSize}"/>
+            <TextBox Grid.Column="1" x:Name="MarkNameBox" x:FieldModifier="internal"
+                     FontSize="{DynamicResource AppFontSize}"/>
+        </Grid>
+
+        <Grid ColumnDefinitions="100,*">
+            <TextBlock Grid.Column="0" Text="Angle:" VerticalAlignment="Center"
+                       FontSize="{DynamicResource AppFontSize}"/>
+            <controls:MeasurementControl Grid.Column="1" x:Name="AngleControl" x:FieldModifier="internal"
+                       FontSize="{DynamicResource AppFontSize}"/>
+        </Grid>
+
+        <TextBlock x:Name="ProblemsText" x:FieldModifier="internal"
+                   Foreground="Red" TextWrapping="Wrap" IsVisible="False"
+                   Margin="0,10,0,0"
+                   FontSize="{DynamicResource AppFontSize}"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Margin="0,20,0,0">
+            <Button Content="OK" Click="OnOK" Width="80" IsDefault="True" FontSize="{DynamicResource AppFontSize}"/>
+            <Button Content="Cancel" Click="OnCancel" Width="80" IsCancel="True" FontSize="{DynamicResource AppFontSize}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

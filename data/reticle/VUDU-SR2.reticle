@@ -1,4 +1,5 @@
-<reticle name="EOTech Vudu SR-2 (7.62 M118LR) (FFP, mrad)" size-x="14mrad" size-y="12mrad" zero-x="7mrad" zero-y="4mrad">
+<reticle name="EOTech Vudu SR-2 (7.62 M118LR) (FFP, mrad)" size-x="14mrad" size-y="12mrad" zero-x="7mrad" zero-y="4mrad" description="EOTech Vudu SR-2 (FFP): speed ring over a 400-600 yd ladder for 7.62x51 M118LR 175 gr, BC 0.495, 2550 ft/s, as printed by EOTech; zero not published, 100 yd by calculation. See VUDU-SR2.md." sight-height="1.5in" zero-distance="100yd">
+  <ammunition bullet-weight="175gr" ballistic-coefficient="0.495G1" muzzle-velocity="2550ft/s" />
   <elements>
     <!-- speed ring: 2.15 mrad outer diameter, 0.3 mrad thick, closed -->
     <reticle-circle center-x="0mrad" center-y="0mrad" radius="0.925mrad" fill="false" line-width="0.3mrad" color="red" />

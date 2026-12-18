@@ -13,7 +13,9 @@
      Bar widths are not dimensioned on this sheet, so they are the 19 in rule's
      values at those metric ranges.
      Trijicon publishes no load, muzzle velocity or zero for this reticle. -->
-<reticle name="ACOG TA44 1.5x16S RTR .223" size-x="44moa" size-y="46moa" zero-x="22moa" zero-y="13moa">
+<reticle name="ACOG TA44 1.5x16S RTR .223" size-x="44moa" size-y="46moa" zero-x="22moa" zero-y="13moa" description="Trijicon ACOG 1.5x16S RTR .223: 400-700 m ladder. Load and zero not published; matches XM855 62 gr (20 in barrel) at a 100 m zero. Sight height and twist assume a standard M4 (ACOG on the flat-top, 1:7 RH). See ACOG-TA44-556mm.md." sight-height="2.4in" zero-distance="100m">
+  <rifling rifling-step="7in" direction="Right" />
+  <ammunition bullet-weight="62gr" ballistic-coefficient="0.151G7" muzzle-velocity="3050ft/s" bullet-diameter="0.224in" bullet-length="0.92in" />
   <elements>
     <!-- RTR horseshoe: 18.1 MOA outer diameter, 1.2 MOA thick, 9.1 MOA gap at the bottom -->
     <reticle-path fill="false" line-width="1.2moa" color="black">

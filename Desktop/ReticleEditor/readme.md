@@ -10,7 +10,18 @@ Reticle Editor allows users to create, edit, and preview optical reticle designs
 
 ### Reticle Management
 - **New/Open/Save** - Create new reticles, open existing `.reticle` files, save designs
-- **Reticle Parameters** - Set reticle name, size (width/height), and zero point offset
+- **Reticle Parameters** - Set reticle name, description, size (width/height), and zero point offset
+- **Zeroing Parameters** - Record the setup the reticle (typically its BDC) is made for: sight height, zero
+  distance, vertical offset of the zero impact, rifling and ammunition (optional; loadable from an
+  ammunition library file). Informational only — drawing does not use it; empty values are not saved
+- **Turrets** - The scope's turrets the reticle carries: the click values of the standard vertical and horizontal
+  turrets and a custom vertical scale (name, zero mark and an ordered list of labeled marks with their angles,
+  e.g. a PSO-1 range drum), edited with Add / Edit / Delete / Up / Down. Empty values are not saved
+- **Show BDC distances** - Checkbox beside Zeroing Parameters: each BDC label in the preview shows the range
+  the mark lands on (e.g. `300 m`) instead of its drop (a mark the trajectory never reaches keeps the drop),
+  computed from the zeroing parameters in the ICAO standard atmosphere with no wind, in the unit of the zero
+  distance. Disabled until the ammunition, zero distance and sight height are set; its tooltip says which
+  are missing
 - **Live Preview** - Real-time rendering of the reticle design with mouse coordinate tracking
 
 ### Supported Elements

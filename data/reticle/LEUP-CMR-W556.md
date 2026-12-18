@@ -33,25 +33,29 @@ on a 1-6× anyway.
 | | |
 |---|---|
 | Cartridge | .223 / 5.56, 62 gr |
-| Zero to use here | **100 m** — see below |
+| Zero to use here | **50 m** — Leupold's own, confirmed by calculation; see below |
 | Focal plane | first (FFP) |
 | Sight height | not published by Leupold |
 | Atmosphere | not published by Leupold |
 | Library entry | `.223/XM855 Ammo (20in)`, unchanged at its own 3050 ft/s |
 | Leupold's stated basis | a 62 gr round at **2970 ft/s** with a **50 m zero** |
 
-### The zero: 50 m published, 100 m in practice
+### The zero: 50 m, as Leupold publish
 
 Leupold states this reticle is "based on a .223/5.56 62 gr round at 2970 FPS" with "a 50 meter zero".
-Tested in this application against the shipped `.223/XM855 Ammo (20in)` entry, the labels land on the etched
-ranges at a **100 m zero**, not a 50 m one — so 100 m is what to enter.
+An earlier version of this note said the labels land on the etched ranges at a 100 m zero instead. An
+engine run (2026-12-18) says otherwise. With the shipped `.223/XM855 Ammo (20in)` entry, a **2.6 in** sight
+height (a standard M4 with the scope in AR rings) and ICAO sea level, the seven marks label:
 
-The **7.62 sibling behaves identically** — [LEUP-CMR-W762](LEUP-CMR-W762.md) also lines up at 100 m
-rather than the 50 m Leupold publishes. Two different cartridges and two different ladders showing the
-same offset makes this systematic rather than an artefact of one load, and it suggests Leupold's
-"50 metre zero" describes how the reticle is meant to be set up on the rifle rather than the line its
-drop table was computed from. Leupold publishes neither sight height nor atmosphere, so the sheet cannot
-settle it. What is settled is which zero makes the labels land on the etched ranges.
+| Zero | 300 … 900 m marks |
+|---|---|
+| 100 m | 265 / 370 / 469 / 567 / 661 / 750 / 839 m — 10–12 % short throughout |
+| **50 m** | **306 / 402 / 495 / 587 / 677 / 763 / 849 m** |
+
+At 50 m the near marks sit on their ranges and the far ones fall a few per cent short — XM855 from a 20 in
+barrel is not exactly Leupold's 62 gr load. The 7.62 sibling settles the question: at a 50 m zero its ten
+marks land within 1.5 % ([LEUP-CMR-W762](LEUP-CMR-W762.md)). So 50 m is what to enter, and it is what the
+reticle file records.
 
 ## The marks
 

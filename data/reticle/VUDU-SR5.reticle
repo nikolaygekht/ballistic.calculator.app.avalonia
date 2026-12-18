@@ -1,4 +1,4 @@
-<reticle name="EOTech Vudu SR-5 (FFP, mrad)" size-x="26mrad" size-y="20mrad" zero-x="13mrad" zero-y="5mrad">
+<reticle name="EOTech Vudu SR-5 (FFP, mrad)" size-x="26mrad" size-y="20mrad" zero-x="13mrad" zero-y="5mrad" description="EOTech Vudu SR-5 (FFP): mrad christmas tree with a dot in the speed ring; geometric, load-independent. See VUDU-SR5.md.">
   <elements>
     <!-- thin horizontal line, 0.11 mrad, from outside the ring out to the post shoulder -->
     <reticle-line start-x="-1.5mrad" start-y="0mrad" end-x="-9mrad" end-y="0mrad" line-width="0.11mrad" line-color="black" />

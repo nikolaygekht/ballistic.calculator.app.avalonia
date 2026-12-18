@@ -1,7 +1,9 @@
 <!-- Elcan Specter 1-4X 5.56
      Ladder computed for M855 62gr, BC 0.151 G7, 2800 fps (16" barrel), 1:7 RH,
      2.9 in sight height, ICAO sea level, 100 m zero. -->
-<reticle name="Specter 1-4x 5.56 BDC" size-x="140moa" size-y="190moa" zero-x="70moa" zero-y="77moa">
+<reticle name="Specter 1-4x 5.56 BDC" size-x="140moa" size-y="190moa" zero-x="70moa" zero-y="77moa" description="Elcan Specter 1-4x 5.56 BDC: 300-1000 m ladder for M855 62 gr at 2800 ft/s (16 in barrel), 100 m zero. See SPECTER-5.56.md." sight-height="2.9in" zero-distance="100m">
+  <ammunition bullet-weight="62gr" ballistic-coefficient="0.151G7" muzzle-velocity="2800ft/s" bullet-diameter="0.224in" bullet-length="0.92in" />
+  <rifling rifling-step="7in" direction="Right" />
   <elements>
     <reticle-line start-x="17.2moa" start-y="0moa" end-x="70moa" end-y="0moa" line-width="5moa" line-color="black" />
     <reticle-line start-x="-17.2moa" start-y="0moa" end-x="-70moa" end-y="0moa" line-width="5moa" line-color="black" />

@@ -12,7 +12,9 @@
      mount), 1:8 RH, ICAO sea level, zeroed with the supersonic load at 100 m. Both loads
      were identified from the sheet's own geometry (0.17 and 0.18 MOA RMS over every mark
      it draws). The 25/50 m diamond sits on the 50 m hold; 25 m is 0.54 MOA lower. -->
-<reticle name="VCOG 1-6x24 300BLK segmented BDC (at 6x)" size-x="172moa" size-y="172moa" zero-x="86moa" zero-y="86moa">
+<reticle name="VCOG 1-6x24 300BLK segmented BDC (at 6x)" size-x="172moa" size-y="172moa" zero-x="86moa" zero-y="86moa" description="Trijicon V-COG 1-6x24 300 BLK (at 6x): 200-600 m supersonic ladder (115 gr at 2330 ft/s, zeroed at 100 m) and subsonic holds for 208 gr A-MAX at 1010 ft/s. See VCOG16-300BLK.md." sight-height="2.9in" zero-distance="100m">
+  <ammunition bullet-weight="115gr" ballistic-coefficient="0.29G1" muzzle-velocity="2330ft/s" bullet-diameter="0.308in" bullet-length="1.1in" />
+  <rifling rifling-step="8in" direction="Right" />
   <elements>
     <reticle-circle center-x="0moa" center-y="0moa" radius="84.5moa" line-width="0.33moa" color="black" />
     <reticle-line start-x="-16.9moa" start-y="0moa" end-x="-84.5moa" end-y="0moa" line-width="0.33moa" line-color="black" />

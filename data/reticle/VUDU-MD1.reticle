@@ -1,4 +1,4 @@
-<reticle name="EOTech Vudu MD1 (FFP, mrad)" size-x="14mrad" size-y="14mrad" zero-x="7mrad" zero-y="7mrad">
+<reticle name="EOTech Vudu MD1 (FFP, mrad)" size-x="14mrad" size-y="14mrad" zero-x="7mrad" zero-y="7mrad" description="EOTech Vudu MD1 (FFP): plain mrad crosshair, 0.5 mrad graduation; a measuring reticle. See VUDU-MD1.md.">
   <elements>
     <!-- fine crosshair, 0.05 mrad lines, graduated every 0.5 mrad to 5 mrad -->
     <reticle-line start-x="-5mrad" start-y="0mrad" end-x="5mrad" end-y="0mrad" line-width="0.05mrad" line-color="red" />

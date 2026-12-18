@@ -1,4 +1,4 @@
-<reticle name="EOTech Vudu SR-4 (FFP, MOA)" size-x="84moa" size-y="58moa" zero-x="42moa" zero-y="13moa">
+<reticle name="EOTech Vudu SR-4 (FFP, MOA)" size-x="84moa" size-y="58moa" zero-x="42moa" zero-y="13moa" description="EOTech Vudu SR-4 (FFP): speed ring over a 40 MOA duplex ladder; geometric, load-independent. See VUDU-SR4.md.">
   <elements>
     <!-- horizontal line, same thickness as the hashes, starting clear of the donut -->
     <reticle-line start-x="-5moa" start-y="0moa" end-x="-30.9398moa" end-y="0moa" line-width="0.13751moa" line-color="black" />

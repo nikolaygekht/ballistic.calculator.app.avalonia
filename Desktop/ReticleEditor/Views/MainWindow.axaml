@@ -103,6 +103,12 @@
                                 <TextBox Grid.Column="1" x:Name="ReticleName" FontSize="{DynamicResource AppFontSize}"/>
                             </Grid>
 
+                            <!-- Description (optional; blank is not written to the file) -->
+                            <Grid ColumnDefinitions="104,*">
+                                <TextBlock Grid.Column="0" Text="Description:" VerticalAlignment="Center" FontSize="{DynamicResource AppFontSize}"/>
+                                <TextBox Grid.Column="1" x:Name="ReticleDescription" FontSize="{DynamicResource AppFontSize}"/>
+                            </Grid>
+
                             <!-- Size (W x H) -->
                             <Grid ColumnDefinitions="104,*,10,*">
                                 <TextBlock Grid.Column="0" Text="Size (WxH):" VerticalAlignment="Center" FontSize="{DynamicResource AppFontSize}"/>
@@ -117,9 +123,15 @@
                                 <controls:MeasurementControl Grid.Column="3" x:Name="ZeroOffsetY" FontSize="{DynamicResource AppFontSize}"/>
                             </Grid>
 
-                            <!-- Set Button (aligned with controls, not label) -->
-                            <Grid ColumnDefinitions="104,Auto">
+                            <!-- Set Button (aligned with controls, not label); Zeroing opens the zeroing data dialog;
+                                 Turrets opens the turret clicks and the custom vertical scale;
+                                 Show BDC distances labels each BDC mark with its computed range instead of its drop in the preview -->
+                            <Grid ColumnDefinitions="104,Auto,Auto,Auto,Auto">
                                 <Button Grid.Column="1" Content="Set" x:Name="ButtonSet" Click="OnSetReticleParameters" FontSize="{DynamicResource AppFontSize}" MinWidth="70"/>
+                                <Button Grid.Column="2" Content="Zeroing Parameters..." x:Name="ButtonZeroing" Click="OnEditZeroingData" FontSize="{DynamicResource AppFontSize}" MinWidth="70" Margin="5,0,0,0"/>
+                                <Button Grid.Column="3" Content="Turrets..." x:Name="ButtonTurrets" Click="OnEditTurrets" FontSize="{DynamicResource AppFontSize}" MinWidth="70" Margin="5,0,0,0"/>
+                                <CheckBox Grid.Column="4" Content="Show BDC distances" x:Name="ShowBdcDistances" IsCheckedChanged="OnToggleBdcDistances" FontSize="{DynamicResource AppFontSize}" VerticalAlignment="Center" Margin="10,0,0,0"
+                                          ToolTip.ShowOnDisabled="True"/>
                             </Grid>
                         </StackPanel>
                     </Border>

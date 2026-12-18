@@ -1,4 +1,6 @@
-<reticle name="ACOG 4x32 .308 Crosshair (TA01NSN-308)" size-x="40moa" size-y="46moa" zero-x="20moa" zero-y="10moa">
+<reticle name="ACOG 4x32 .308 Crosshair (TA01NSN-308)" size-x="40moa" size-y="46moa" zero-x="20moa" zero-y="10moa" description="Trijicon ACOG 4x32 .308 crosshair (TA01NSN-308): six-mark ladder, 100 m zero printed on the sheet; load and mark units not published. Sight height and twist assume an AR-10 (ACOG on the flat-top, 1:10 RH). Ammunition: M80 ball from the 7.62x51 BPN library entry, an assumed army load. See ACOG-TA31-762mm.md." sight-height="2.4in" zero-distance="100m">
+  <ammunition bullet-weight="9.5g" ballistic-coefficient="0.397G1" muzzle-velocity="810m/s" bullet-diameter="0.308in" bullet-length="1.2in" />
+  <rifling rifling-step="10in" direction="Right" />
   <elements>
     <reticle-line start-x="0moa" start-y="10moa" end-x="0moa" end-y="0moa" line-width="0.4moa" line-color="black" />
     <reticle-line start-x="-7.85moa" start-y="0moa" end-x="7.85moa" end-y="0moa" line-width="0.4moa" line-color="orange" />

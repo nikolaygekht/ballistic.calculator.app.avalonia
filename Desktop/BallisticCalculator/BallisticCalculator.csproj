@@ -36,16 +36,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="[11.3.18,12)" />
-    <PackageReference Include="Avalonia.Desktop" Version="[11.3.18,12)" />
+    <PackageReference Include="Avalonia" Version="[11.3.24,12)" />
+    <PackageReference Include="Avalonia.Desktop" Version="[11.3.24,12)" />
     <PackageReference Include="Classic.Avalonia.Theme" Version="[11.3.0.3,12)" />
-    <PackageReference Include="Avalonia.Diagnostics" Version="[11.3.18,12)">
+    <PackageReference Include="Avalonia.Diagnostics" Version="[11.3.24,12)">
       <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
     </PackageReference>
     <PackageReference Include="iciclecreek.Avalonia.WindowManager" Version="[4.0.4,5)" />
-    <PackageReference Include="BallisticCalculator" Version="1.1.13" />
-    <PackageReference Include="Gehtsoft.Measurements" Version="1.1.18" />
+    <PackageReference Include="BallisticCalculator" Version="1.1.14.1" />
+    <PackageReference Include="Gehtsoft.Measurements" Version="1.1.19" />
   </ItemGroup>
 
   <ItemGroup>

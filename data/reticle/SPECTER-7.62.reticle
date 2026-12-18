@@ -4,7 +4,9 @@
      Numerals and bdc anchors are 300-1000 m; the etched glass reads 100-1000 m with M80
      and 100-600 m with the 7.62 carbine, which shares the 300-600 m crossbars.
      The rangefinder at lower left assumes a 76 cm (30 in) target and is valid at 4x. -->
-<reticle name="Specter DR 1-4x 7.62 BDC (at 4x)" size-x="140moa" size-y="165moa" zero-x="70moa" zero-y="77moa">
+<reticle name="Specter DR 1-4x 7.62 BDC (at 4x)" size-x="140moa" size-y="165moa" zero-x="70moa" zero-y="77moa" description="Elcan Specter DR 1-4x 7.62 BDC (at 4x): 300-1000 m ladder for M80 ball 9.5 g at 830 m/s (22 in barrel), 100 m zero. See SPECTER-7.62.md." sight-height="2.9in" zero-distance="100m">
+  <ammunition bullet-weight="9.5g" ballistic-coefficient="0.397G1" muzzle-velocity="830m/s" bullet-diameter="0.308in" bullet-length="1.2in" />
+  <rifling rifling-step="12in" direction="Right" />
   <elements>
     <!-- heavy duplex posts: inward from the field stop, stopping at the fine centre -->
     <reticle-line start-x="17.2moa" start-y="0moa" end-x="70moa" end-y="0moa" line-width="5moa" line-color="black" />

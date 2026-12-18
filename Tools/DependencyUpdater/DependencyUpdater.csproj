@@ -12,9 +12,9 @@
 
   <ItemGroup>
     <!-- Official NuGet client libraries (bounded below the next major, per this tool's own policy). -->
-    <PackageReference Include="NuGet.Protocol" Version="[6.14.3,7)" />
-    <PackageReference Include="NuGet.Configuration" Version="[6.14.3,7)" />
-    <PackageReference Include="NuGet.Versioning" Version="[6.14.3,7)" />
+    <PackageReference Include="NuGet.Protocol" Version="8.0.1" />
+    <PackageReference Include="NuGet.Configuration" Version="8.0.1" />
+    <PackageReference Include="NuGet.Versioning" Version="8.0.1" />
   </ItemGroup>
 
 </Project>

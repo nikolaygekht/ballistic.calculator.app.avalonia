@@ -12,7 +12,7 @@
      whether its 4/6/8 numerals are hundreds of metres or yards. Each bar is 0.5 m
      (about 20 in) wide at its own range, which is what identifies 1.25 mil as the
      400 m bar; the 300 m bar's width is the only value not printed. -->
-<reticle name="Leupold CM-R2 (at 6x, SFP)" size-x="22mrad" size-y="18mrad" zero-x="11mrad" zero-y="3.5mrad">
+<reticle name="Leupold CM-R2 (at 6x, SFP)" size-x="22mrad" size-y="18mrad" zero-x="11mrad" zero-y="3.5mrad" description="Leupold Illum. CM-R2: horseshoe over a seven-bar drop ladder; SFP, true at 6x. Load and zero not published. See LEUP-CMR2.md.">
   <elements>
     <!-- horizontal arms: fine line out to 7.65 mil, closed by a T post -->
     <reticle-line start-x="-0.875mrad" start-y="0mrad" end-x="-7.65mrad" end-y="0mrad" line-width="0.15mrad" line-color="black" />

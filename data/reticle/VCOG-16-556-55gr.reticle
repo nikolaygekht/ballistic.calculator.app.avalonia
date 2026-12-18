@@ -11,7 +11,9 @@
      rule's exact values, not the measured ones.
      Framed to the ladder, not to the field stop: the etched duplex posts (inner ends
      near 46 MOA) and the ocular field circle are outside this frame. -->
-<reticle name="VCOG 1-6x24 5.56 segmented BDC (at 6x)" size-x="96moa" size-y="88moa" zero-x="48moa" zero-y="40moa">
+<reticle name="VCOG 1-6x24 5.56 segmented BDC (at 6x)" size-x="96moa" size-y="88moa" zero-x="48moa" zero-y="40moa" description="Trijicon VCOG 1-6x24 5.56 segmented-circle BDC (at 6x): 300-800 m stadia, 55 gr (the same sheet as the 77 gr part); velocity not published, 100 m zero. Sight height and twist assume a standard M4 (VCOG integral mount, 1:7 RH). Ammunition: M193 (16 in library entry) at 3000 ft/s, where the marks land on their ranges. See VCOG-16-556-55gr.md." sight-height="2.9in" zero-distance="100m">
+  <ammunition bullet-weight="55gr" ballistic-coefficient="0.267G1" muzzle-velocity="3000ft/s" bullet-diameter="0.224in" bullet-length="0.76in" />
+  <rifling rifling-step="7in" direction="Right" />
   <elements>
     <!-- segmented circle: four filled arc segments; 66.4 MOA between outer corners, 17.8 MOA gaps -->
     <reticle-path fill="true" color="red">

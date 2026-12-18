@@ -55,7 +55,7 @@ uniformly yards was an error.
 |---|---|
 | Cartridge | 9 mm (pistol-calibre carbine) |
 | Bullet weight / muzzle velocity | **not published** |
-| Zero | the centre dot; distance **not published** — see below |
+| Zero | the centre dot; distance **not published** — 50 m by calculation, see below |
 | Magnification | fixed 1.5× |
 | Sight height | not published |
 | Library entry | none shipped for 9 mm carbine |
@@ -63,7 +63,7 @@ uniformly yards was an error.
 Trijicon publishes the geometry and nothing about the load. As always the application labels the marks
 from your own trajectory, so a 115, 124 or 147 gr load will each relabel this ladder appropriately.
 
-### What zero is this cut for? Undetermined
+### What zero is this cut for?
 
 The sheet states no zero, and the ladder cannot settle it because the answer moves with the unstated
 load. Working the first mark (**10.9 MOA at 150 yd**) backwards with a 2.6 in sight height:
@@ -75,8 +75,13 @@ load. Working the first mark (**10.9 MOA at 150 yd**) backwards with a 2.6 in si
 
 10.9 falls between the columns — a 50 m zero fits a 124 gr load, a 100 yd zero fits a heavy subsonic. Both
 are plausible for a 9 mm PCC, and 50 m is the more common convention for the type. Those figures are
-estimates, not engine runs, so treat the zero as **unknown**: pick the one that puts the labels on
-150/200/250/300 yd for the load you actually shoot. The .223 sibling *is* pinned down — 100 m, verified
+estimates, not engine runs.
+
+**Engine run, 2026-12-18.** With the `9mm PMC 115gr (16in)` library entry (1350 ft/s), a 2.4 in sight height
+(an ACOG on an M4-style flat-top) and ICAO sea level, a **50 m** zero labels the four marks **149 / 199 / 251 /
+302 m** — the etched numbers almost exactly, but in **metres**: read as yards they are 163 / 218 / 274 / 331.
+A 100 yd zero gives 187 / 239 / 293 / 348 yd. The reticle file records the 50 m zero with that load; a slower
+load moves the labels out toward the yard reading, as the estimates above show. The .223 sibling *is* pinned down — 100 m, verified
 against XM855 — but it is a different cartridge on a different unit, so it says nothing about this one.
 
 ## Nothing was measured

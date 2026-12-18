@@ -1,4 +1,4 @@
-<reticle name="EOTech Vudu SR-1 (FFP, mrad) - crosshair only" size-x="12mrad" size-y="12mrad" zero-x="6mrad" zero-y="6mrad">
+<reticle name="EOTech Vudu SR-1 (FFP, mrad) - crosshair only" size-x="12mrad" size-y="12mrad" zero-x="6mrad" zero-y="6mrad" description="EOTech Vudu SR-1 (FFP): fine mrad crosshair for ranging, holdover and wind; speed ring not drawn. See VUDU-SR1.md.">
   <elements>
     <!-- fine crosshair, 0.05 mrad lines; hashes on whole milliradians 1..5, 0.8 mrad long -->
     <reticle-line start-x="-5.4mrad" start-y="0mrad" end-x="5.4mrad" end-y="0mrad" line-width="0.05mrad" line-color="red" />

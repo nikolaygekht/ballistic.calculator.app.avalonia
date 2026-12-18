@@ -36,12 +36,14 @@ Against SR-2 the ladder is shallower at every range — 2.0 mrad at 400 yd versu
 | Muzzle velocity | **2900 ft/s** |
 | Ballistic coefficient | **0.395** |
 | Sight height | **1.5 in** |
-| Zero | **not published** |
+| Zero | **not published** — 100 yd by calculation |
 | Focal plane | first (FFP) |
 | Library entry | none shipped — enter the designation load: **75 gr, 0.395 BC, 2900 ft/s** |
 
 As with SR-2: **positions exact, load nominal, zero unpublished.** The application labels the marks from your
-own trajectory, so they will not necessarily fall on 400/500/600 yd.
+own trajectory, so they will not necessarily fall on 400/500/600 yd. The zero is settled the same way as
+SR-2's: with the printed load (0.395 taken as G1) and sight height, a **100 yd** zero labels the marks
+**398 / 501 / 598 yd** (engine run, 2026-12-18). The reticle file records 100 yd.
 
 ## The ring's opening — resolved
 

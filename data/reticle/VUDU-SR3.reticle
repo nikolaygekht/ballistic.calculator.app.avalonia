@@ -1,4 +1,5 @@
-<reticle name="EOTech Vudu SR-3 (.223 75gr) (FFP, mrad)" size-x="14mrad" size-y="12mrad" zero-x="7mrad" zero-y="4mrad">
+<reticle name="EOTech Vudu SR-3 (.223 75gr) (FFP, mrad)" size-x="14mrad" size-y="12mrad" zero-x="7mrad" zero-y="4mrad" description="EOTech Vudu SR-3 (FFP): speed ring over a 400-600 yd ladder for .223 75 gr BTHP, BC 0.395, 2900 ft/s, as printed by EOTech; zero not published, 100 yd by calculation. See VUDU-SR3.md." sight-height="1.5in" zero-distance="100yd">
+  <ammunition bullet-weight="75gr" ballistic-coefficient="0.395G1" muzzle-velocity="2900ft/s" />
   <elements>
     <!-- speed ring: 2.15 mrad outer diameter, 0.3 mrad thick, open 2 mrad at the bottom -->
     <reticle-path fill="false" line-width="0.3mrad" color="red">

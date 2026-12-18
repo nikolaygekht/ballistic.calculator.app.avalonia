@@ -1,4 +1,4 @@
-<reticle name="Leupold CMR-MIL Illum. FFP (Mark 4HD 2-10x, mil)" size-x="28mrad" size-y="24mrad" zero-x="14mrad" zero-y="7mrad">
+<reticle name="Leupold CMR-MIL Illum. FFP (Mark 4HD 2-10x, mil)" size-x="28mrad" size-y="24mrad" zero-x="14mrad" zero-y="7mrad" description="Leupold CMR-MIL Illum. FFP (Mark 4HD 2-10x): mrad christmas tree, five rows; geometric, load-independent. See LEUP-CMR-MIL.md.">
   <elements>
     <!-- horizontal axis: graduated every 0.5 mil to +/-10, numerals on the even mils -->
     <reticle-line start-x="-0.5mrad" start-y="-0.1mrad" end-x="-0.5mrad" end-y="0.1mrad" line-width="0.05mrad" line-color="black" />

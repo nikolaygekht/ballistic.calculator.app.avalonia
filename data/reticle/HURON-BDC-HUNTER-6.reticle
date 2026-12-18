@@ -1,4 +1,4 @@
-<reticle name="Trijicon Huron 1-6x24 BDC Hunter Holds (at 6x, SFP)" size-x="36moa" size-y="40moa" zero-x="18moa" zero-y="16moa">
+<reticle name="Trijicon Huron 1-6x24 BDC Hunter Holds (at 6x, SFP)" size-x="36moa" size-y="40moa" zero-x="18moa" zero-y="16moa" description="Trijicon Huron 1-6x24 BDC Hunter Holds: duplex with three hold bars; SFP, true at 6x. Load and zero not published. See HURON-BDC-HUNTER-6.md.">
   <elements>
     <!-- fine cross, 0.5 MOA lines, out to the 15 MOA post shoulders -->
     <reticle-line start-x="-15moa" start-y="0moa" end-x="15moa" end-y="0moa" line-width="0.5moa" line-color="black" />
