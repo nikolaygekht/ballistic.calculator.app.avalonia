@@ -37,7 +37,7 @@ public class RiflePanelTests
         var panel = new RiflePanel();
 
         panel.Should().NotBeNull();
-        panel.SightPresetCombo.Should().NotBeNull();
+        panel.SelectReticleButton.Should().NotBeNull();
         panel.SightHeightControl.Should().NotBeNull();
         panel.BarrelPresetCombo.Should().NotBeNull();
         panel.RiflingDirectionCombo.Should().NotBeNull();
@@ -246,37 +246,6 @@ public class RiflePanelTests
         });
 
     [AvaloniaFact]
-    public void SightPreset_WhenSelected_FillsHeightAndClicks()
-    {
-        var panel = new RiflePanel();
-        panel.SetDictionary(TestDictionary());
-
-        panel.SightPresetCombo.SelectedIndex = 1; // "Test Optic"
-
-        var sight = panel.Sight;
-        sight.Should().NotBeNull();
-        sight!.SightHeight.In(DistanceUnit.Inch).Should().BeApproximately(3, 0.01);
-        sight.VerticalClick!.Value.In(AngularUnit.Mil).Should().BeApproximately(0.1, 0.001);
-        sight.HorizontalClick!.Value.In(AngularUnit.Mil).Should().BeApproximately(0.1, 0.001);
-        // The selection must stick after applying (it should not snap back to "(select)").
-        panel.SightPresetCombo.SelectedIndex.Should().Be(1);
-    }
-
-    [AvaloniaFact]
-    public void SightPreset_WhenSelected_RaisesZeroDistanceSuggested()
-    {
-        var panel = new RiflePanel();
-        panel.SetDictionary(TestDictionary());
-        Measurement<DistanceUnit>? suggested = null;
-        panel.ZeroDistanceSuggested += (_, d) => suggested = d;
-
-        panel.SightPresetCombo.SelectedIndex = 1; // "Test Optic" (default-zero 100yd)
-
-        suggested.Should().NotBeNull();
-        suggested!.Value.In(DistanceUnit.Yard).Should().BeApproximately(100, 0.01);
-    }
-
-    [AvaloniaFact]
     public void BarrelPreset_WhenSelected_FillsRifling()
     {
         var panel = new RiflePanel();
@@ -289,19 +258,6 @@ public class RiflePanelTests
         rifling!.Direction.Should().Be(TwistDirection.Right);
         rifling.RiflingStep.In(DistanceUnit.Inch).Should().BeApproximately(7, 0.01);
         panel.BarrelPresetCombo.SelectedIndex.Should().Be(1);
-    }
-
-    [AvaloniaFact]
-    public void SightPreset_KeepsSelection_WhenFieldReSetToSameValue()
-    {
-        // Re-applying values that still match the preset must NOT revert the combo to "(select)".
-        var panel = new RiflePanel();
-        panel.SetDictionary(TestDictionary());
-        panel.SightPresetCombo.SelectedIndex = 1;
-
-        panel.SightHeightControl.SetValue(new Measurement<DistanceUnit>(3, DistanceUnit.Inch));
-
-        panel.SightPresetCombo.SelectedIndex.Should().Be(1);
     }
 
     #endregion

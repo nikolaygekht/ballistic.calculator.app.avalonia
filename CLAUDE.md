@@ -54,8 +54,15 @@ WinForms application; that application is archived and is **not** a reference fo
     `HorizontalClick` (the scope's standard turrets) and `VerticalScale` / `HorizontalScale` (`TurretScale`:
     name, zero mark, labeled `TurretMark`s; `ToAdjustment`/`ToSetting`, no interpolation between marks).
     `Sight` no longer has scales; its clicks are the fallback when no reticle sets its own. Edited in
-    ReticleEditor (`EditTurretsDialog`: both clicks and the custom vertical scale). The calculator still
-    takes the clicks from the rifle — moving them to the selected reticle is pending.
+    ReticleEditor (`EditTurretsDialog`: both clicks and the custom vertical scale).
+  - **The shot carries its reticle:** `ShotData.Reticle`, stored whole in the trajectory file (`<reticle>`
+    in `TrajectoryFormShotData`, optional). RiflePanel's *Select Reticle…* replaced the sight preset (the
+    presets stay in `BallisticDictionary`, not offered in the UI): picking fills sight height and clicks the
+    reticle has (never rifling) and raises `ReticleSelected`; `ShotDataPanel` offers the reticle's zero
+    through the host's `ConfirmReticleZeroing`. Restoring a shot (`Reticle =`) only attaches it. The sight's
+    clicks stay the calculation's source. ParametersPanel lists the vertical scale's marks (*Turret Mark*),
+    derived from V-Clicks, not saved. TrajectoryView opens a shot's reticle only when it is a different
+    instance from the last one it opened, so a reticle loaded in the window survives shot edits.
   - **Also in 1.1.14, not used by the app yet:** absolute muzzle velocity / distance / wind errors in
     `HitProbabilityParameters` (`HitProbabilityErrorMode` switches).
   - **`MilDotReticle`** is built in **milliradians** (12 mrad across, zero at 6 mrad, marks on whole mrad) —

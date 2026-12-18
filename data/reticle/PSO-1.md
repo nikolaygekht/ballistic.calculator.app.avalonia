@@ -67,8 +67,9 @@ range the main chevron is zeroed for from 1000 m to about 1032 m.
 The *Far BDC* overlay labels marks from your *current* solution, so there are two ways to see this:
 
 1. **Set the zero to 1000 m** — simplest, and the labels land on 1100 / 1200 / 1300.
-2. **Keep the 100 m zero and dial it** — put `0.5 ths` in the sight's vertical click on the Rifle tab,
-   then enter **30** V-Clicks on the Parameters tab.
+2. **Keep the 100 m zero and dial it** — pick this reticle with *Select Reticle…* on the Rifle tab (it
+   fills the 65 mm sight height and the `0.5 ths` clicks, and offers its 100 m zero for the Zero tab), then
+   choose drum mark **10** in *Turret Mark* on the Parameters tab — that is **30** V-Clicks.
 
 With an ordinary 100 m zero and *nothing* dialled, the overlay labels these three marks with whatever
 ranges they happen to correspond to from the crosshair — correct arithmetic, but not what the etching

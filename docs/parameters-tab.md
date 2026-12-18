@@ -24,14 +24,17 @@ alt="The Parameters tab: maximum range and step, shot angle, V and H dialled cli
 | **Max Range** | yard | metre | How far to compute |
 | **Step** | yard | metre | The spacing of the rows in the table |
 | Shot Angle | degrees | degrees | The incline of **this** shot. Positive is uphill |
-| V-Clicks | count | count | Elevation clicks already on the turret, −200 to 200 |
+| V-Clicks | count | count | Elevation clicks already on the turret, −2,000 to 2,000 |
+| Turret Mark | — | — | Only when the reticle has a custom elevation turret: its marks. Picking one sets V-Clicks |
 | H-Clicks | count | count | Windage clicks already on the turret |
 | Calculate Coriolis Effect | — | — | Checkbox enabling the two fields below |
 | Azimuth | degrees | degrees | Compass bearing of the shot, 0 = North, clockwise. The dial sets it too |
 | Latitude | degrees | degrees | 0 to 90, with an **N**/**S** selector beside it |
 
-**Max Range** and **Step** are the two the tab cannot do without. Left completely empty, the tab defaults
-to **1,000 yd/m in 100 yd/m steps**, with no angle, no dialled clicks and no Coriolis.
+**Max Range** and **Step** are the two the tab cannot do without. Leave both empty and accept the default
+values, and they become **1,000 yd/m in 100 yd/m steps**; whatever else is on the tab — dialled clicks, a
+turret mark, the shot angle, Coriolis — is kept. Only one of the two filled in is not "empty" but
+incomplete, and OK says so.
 
 ## Range and step: what a fine step does and does not cost
 
@@ -83,9 +86,22 @@ me at 700?"), and working a hold-over from a partial dial.
 
 **They need click values on the [Rifle tab](rifle-tab.md#click-values-buy-you-two-things).** A click count
 means nothing without a click size, so OK refuses the shot and says which field is missing — *"V-Clicks are
-dialled, but the sight has no vertical click size — fill in Vertical click on the Rifle tab."* Several of
-the shipped sight presets (`EOTech@M4`, `Elcan Specter@M4`, the two .22LR entries) carry no click values,
-which is what makes it easy to have a count without a size.
+dialled, but the sight has no vertical click size — fill in Vertical click on the Rifle tab."* Most of the
+shipped reticles carry no click values, which is what makes it easy to have a count without a size.
+
+## Turret marks
+
+Some scopes have an elevation turret marked in something other than clicks — the PSO-1's range drum is
+marked 1 to 10, hundreds of metres for its own cartridge. When the [reticle](rifle-tab.md#the-reticle) on
+the Rifle tab describes such a turret, a **Turret Mark** list appears under V-Clicks.
+
+- **Picking a mark sets V-Clicks** to the whole number of clicks that mark stands for, measured from the
+  turret's zero mark — on the PSO-1, mark 4 is 2.5 ths over mark 1, five clicks of 0.5 ths. A mark that
+  falls between clicks is rounded to the nearest one.
+- **The list follows the clicks.** Dial a count that matches a mark and the mark is shown; dial anything
+  else and the list reads *(none)*. A saved shot opens showing its mark the same way — the mark itself is
+  not saved, the clicks are.
+- **It needs a vertical click size**, like the clicks themselves; without one the list is greyed out.
 
 ## The Coriolis effect: two effects, and when they are worth it
 
@@ -122,6 +138,8 @@ disagreed on a still day, this is a candidate.
 ## Things that catch people out
 
 - **Dialled clicks with no click size.** OK reports it; the Rifle tab is where the fix is.
+- **A turret mark that disappears after changing the click size.** The mark is not stored; the clicks are.
+  With a different click size the same clicks are a different angle, and usually no mark at all.
 - **The table ending short of the maximum range.** The load ran out of velocity, or dropped 10,000 ft.
 - **Expecting a finer step to give a better answer.** It gives more rows of the same answer.
 - **Expecting a finer step to change the reticle or summary.** Those views use their own fine trajectory.

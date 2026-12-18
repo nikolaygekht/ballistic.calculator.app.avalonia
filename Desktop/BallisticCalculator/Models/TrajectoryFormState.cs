@@ -1,4 +1,5 @@
 ﻿using BallisticCalculator;
+using BallisticCalculator.Reticle.Data;
 using BallisticCalculator.Serialization;
 using Gehtsoft.Measurements;
 using BallisticCalculator.Types;
@@ -57,6 +58,10 @@ public class TrajectoryFormShotData
     [BXmlProperty(Name = "parameters", ChildElement = true)]
     public ShotParameters? Parameters { get; set; }
 
+    /// <summary>The reticle of the shot, stored whole; absent in files written before it was kept.</summary>
+    [BXmlProperty(Name = "reticle", ChildElement = true, Optional = true)]
+    public ReticleDefinition? Reticle { get; set; }
+
     public static TrajectoryFormShotData FromShotData(ShotData data)
     {
         WindCollection? winds = null;
@@ -75,6 +80,7 @@ public class TrajectoryFormShotData
             Atmosphere = data.Atmosphere,
             Wind = winds,
             Parameters = data.Parameters,
+            Reticle = data.Reticle,
         };
     }
 
@@ -122,6 +128,7 @@ public class TrajectoryFormShotData
             Winds = Wind?.ToArray(),
             Parameters = Parameters,
             Zeroing = zeroing,
+            Reticle = Reticle,
         };
     }
 }

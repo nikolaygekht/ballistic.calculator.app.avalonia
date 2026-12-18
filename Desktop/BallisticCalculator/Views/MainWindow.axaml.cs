@@ -436,8 +436,7 @@ public partial class MainWindow : Window
         MenuViewCompareRemoveLast.Click += (_, _) => RemoveLastFromCompare();
 
         // Tools
-        MenuToolsEditSights.Click += async (_, _) => await ShowDictionaryEditor(isSights: true);
-        MenuToolsEditBarrels.Click += async (_, _) => await ShowDictionaryEditor(isSights: false);
+        MenuToolsEditBarrels.Click += async (_, _) => await ShowBarrelEditor();
         MenuToolsDrgFromBc.Click += async (_, _) => await ShowDrgEditor(fromBcCurve: true);
         MenuToolsDrgFromVelocities.Click += async (_, _) => await ShowDrgEditor(fromBcCurve: false);
         MenuToolsBcConverter.Click += async (_, _) => await ShowBcConverter();
@@ -451,13 +450,13 @@ public partial class MainWindow : Window
         MenuHelpAbout.Click += async (_, _) => await ShowAboutDialog();
     }
 
-    /// <summary>Opens the sight or barrel dictionary editor in the last-created trajectory's units.</summary>
-    private async Task ShowDictionaryEditor(bool isSights)
+    /// <summary>
+    /// Opens the barrel dictionary editor in the last-created trajectory's units. The sight presets have no
+    /// menu entry any more: the Rifle tab picks a reticle instead, and nothing selects a sight preset.
+    /// </summary>
+    private async Task ShowBarrelEditor()
     {
-        var system = _appState.LastMeasurementSystem;
-        Window dialog = isSights
-            ? new Dialogs.SightListEditorDialog(system)
-            : new Dialogs.BarrelListEditorDialog(system);
+        var dialog = new Dialogs.BarrelListEditorDialog(_appState.LastMeasurementSystem);
         await dialog.ShowDialog<bool?>(this);
     }
 

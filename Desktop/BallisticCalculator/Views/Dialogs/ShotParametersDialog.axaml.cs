@@ -16,6 +16,7 @@ public partial class ShotParametersDialog : Window
         InitializeComponent();
 
         ShotDataPanel.FileDialogService = new FileDialogService(this);
+        ShotDataPanel.ConfirmReticleZeroing = ShowConfirm;
         ShotDataPanel.MeasurementSystem = measurementSystem;
 
         if (shotData != null)
@@ -141,7 +142,8 @@ public partial class ShotParametersDialog : Window
         {
             Title = "Confirm",
             Width = 380,
-            Height = 160,
+            MinHeight = 160,
+            SizeToContent = SizeToContent.Height,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             CanResize = false,
         };

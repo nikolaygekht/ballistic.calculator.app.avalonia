@@ -69,9 +69,9 @@ direct-UI-access controls (no MVVM/reactive) per `CLAUDE.md`. Trunk-based develo
   **The drag table editors and the BC converter deliberately open empty** — they describe a bullet or a
   published coefficient the user is working from, not whatever trajectory happens to be open; only the
   measurement system follows the active window, being a display preference rather than data.
-  Edit Sights / Edit Barrels —
-  master-detail dictionary editors that save the merged `data/dictionaries.xml`
-  (`SightListEditorDialog` / `BarrelListEditorDialog`).
+  Edit Barrels —
+  master-detail dictionary editor that saves the merged `data/dictionaries.xml` (`BarrelListEditorDialog`).
+  The Edit Sights entry is gone: the Rifle tab picks a reticle, and `SightListEditorDialog` has no caller.
 - `TrajectoryView` tabs: Table, Chart, Reticle, Summary. Coarse display trajectory + one shared **fine**
   trajectory (reticle + summary). `AngularUnits` now also flows to the reticle panel.
 - `ShotParametersDialog` (wraps `ShotDataPanel`), `CompareView`, CSV export, About dialog.

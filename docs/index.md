@@ -55,7 +55,7 @@ planned** — the structure is listed in full so you can see what is coming and 
   sea-level pressure
 - [The Wind tab](wind-tab.md) — the direction convention, zones along the flight path, and why the first
   zone does more than the others
-- [The Rifle tab](rifle-tab.md) — sight height, click values, twist direction and rate; sight and
+- [The Rifle tab](rifle-tab.md) — the reticle, sight height, click values, twist direction and rate;
   barrel presets
 - [The Zero tab](zero-tab.md) — zero distance, impact offset at zero, and zeroing with a *different*
   cartridge, atmosphere or wind than the shot
@@ -89,7 +89,7 @@ planned** — the structure is listed in full so you can see what is coming and 
 
 **Libraries and editors**
 
-- [Ammunition library and presets](library-and-presets.md) — stop re-typing loads, sights and barrels
+- [Ammunition library and presets](library-and-presets.md) — stop re-typing loads and barrels
 - [The reticle editor](reticle-editor.md) — what the separate editor application is for, and its window
   - [Reticle size and zero](reticle-parameters.md) — the coordinate space every element is placed in
   - [Reticle elements](reticle-elements.md) — the six element types, and what draw order decides

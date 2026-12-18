@@ -8,19 +8,21 @@ nav_order: 8
 **Goal of this article:** describe the sight and the barrel so that the geometry is right, the clicks in
 the table are your clicks, and spin drift and aerodynamic jump can be computed at all.
 
-Two groups, separated by a line: the **sight** above the bore, and the **barrel** that spins the bullet.
+Two groups, separated by a line: the **sight** above the bore — starting with the reticle of the scope —
+and the **barrel** that spins the bullet.
 Neither is about zeroing — the zero distance lives on its own tab.
 
 <a href="screenshots/params_4_rifle.png"><img src="screenshots/params_4_rifle.png" width="560"
-alt="The Rifle tab: sight preset, sight height, horizontal and vertical click values, then barrel preset, rifling direction and twist rate"></a>
+alt="The Rifle tab: sight height, horizontal and vertical click values, then barrel preset, rifling direction and twist rate"></a>
 
-*A preset chosen for the sight, another for the barrel.*
+*The sight filled in, a preset chosen for the barrel. (Taken before the Reticle row replaced the sight
+preset.)*
 
 ## The fields
 
 | Field | Imperial | Metric | What it is |
 |---|---|---|---|
-| **Sight Preset** | — | — | A named sight from the dictionary; fills the three fields below |
+| **Reticle** | — | — | The reticle of your scope, picked with *Select Reticle…*; fills the fields below that it knows. *Clear* drops it |
 | Sight Height | inch | mm | Height of the line of sight above the bore. The one field this tab cannot do without |
 | H Click | angular | angular | Windage per click of your turret. Optional |
 | V Click | angular | angular | Elevation per click. Optional |
@@ -46,29 +48,47 @@ Measure it from the **centre of the bore to the centre of the scope tube** — n
 turret, and not to the bottom of the objective. On an AR-pattern rifle it is around 2.6 in; on a bolt gun
 with a normal mount, 1.5 to 1.8 in.
 
-It is also the one field on this tab you cannot leave out. Enter click values without a sight height and
-OK reports *"Not all required data filled in: Rifle"* — the sight has no geometry without it. Leave the
-whole tab alone and the default is a **3 in sight height with no clicks and no rifling**.
+It is also the one field on this tab the calculation cannot do without — the sight has no geometry without
+it. Leave it empty and OK asks *"Rifle not filled. Use default values?"*; accept, and it becomes **3 in**,
+while the click values and the twist you did enter are kept.
 
-## Presets, and where they come from
+## The reticle
 
-The two preset dropdowns read `data/dictionaries.xml`, the file that ships beside the application.
-Choosing a sight fills the height and both click values; choosing a barrel fills the direction and twist
-rate. The shipped list covers common service and sporting rifles — `M16A3/M4` at 1:7 in, `AK-74` at
-200 mm, `Standard Optics (High, Mil)` at 3 in with 0.1 mrad clicks, `EOTech@M4` at 2.6 in, and so on.
+*Select Reticle…* opens a `.reticle` file — the shipped ones are in `data/reticle`, and the
+[Reticle Editor](reticle-editor.md) makes your own. A reticle can carry more than its drawing: the sight
+height and the click values of the scope it belongs to, the zero it was designed for, and the marks of a
+custom elevation turret. Picking one puts all of that to work:
 
-Three behaviours worth knowing:
+- **The sight height and click values are filled in** — only those the reticle actually has; a field it
+  says nothing about keeps what you typed. The twist is never touched: a reticle's rifling describes the
+  barrel it was designed with, not yours.
+- **Its zero is offered for the [Zero tab](zero-tab.md).** If the reticle names a zero distance, a vertical
+  offset or the cartridge it was zeroed with, you are asked whether to apply them; *Yes* sets the zero
+  distance, the vertical offset and the **zero ammunition** — the shot's own ammunition stays as it is.
+- **A custom elevation turret appears on the [Parameters tab](parameters-tab.md#turret-marks)**, as a list
+  of its marks.
+- **The trajectory window opens with it** in the reticle view, so its BDC marks are checked against your
+  load straight away.
 
-- **A sight preset can also set your zero distance.** Most shipped sights carry a default zero (25 yd for
-  the .22LR entries, 100 yd for the rest), and selecting one writes it straight into the Zero tab —
-  overwriting whatever was there. **So pick the sight preset first, then set your zero distance**, not the
-  other way round.
+The reticle is saved **inside the trajectory file**, whole — not as a path to the `.reticle` file — so a
+shot opens with its reticle on another computer, and later edits to the file do not change a saved shot.
+Opening a saved shot does not refill the fields: what was saved is what you get, even if it was edited
+after the reticle was picked.
+
+The sight presets of earlier versions are no longer offered here; the reticle replaced them.
+
+## Barrel presets
+
+The barrel dropdown reads `data/dictionaries.xml`, the file that ships beside the application, and fills
+the direction and twist rate. The shipped list covers common service and sporting rifles — `M16A3/M4` at
+1:7 in, `AK-74` at 200 mm, and so on.
+
 - **Editing a field does not fight the dropdown.** The combo falls back to *(select)* only once a value
   no longer matches the preset it came from, so a preset stays named while it is still true and stops
   claiming credit as soon as you change something.
-- **You can add your own.** `Tools → Edit Sights…` and `Tools → Edit Barrels…` edit the same dictionary
-  and save it to `user-dictionaries.xml`, beside the executable. Worth doing once for each rifle you
-  actually shoot — and an update cannot overwrite it, though it will add any new presets a release brings
+- **You can add your own.** `Tools → Edit Barrels…` edits the same dictionary and saves it to
+  `user-dictionaries.xml`, beside the executable. Worth doing once for each rifle you actually shoot — and
+  an update cannot overwrite it, though it will add any new presets a release brings
   (see [Updating the application](updating.md)).
 
 ## Click values buy you two things
@@ -116,9 +136,10 @@ not.
 
 ## Things that catch people out
 
-- **Clicks entered, sight height forgotten.** The tab is rejected, and the message names the tab rather
-  than the field.
-- **A sight preset chosen after the zero distance.** It overwrites the zero.
+- **Clicks entered, sight height forgotten.** OK calls the tab "not filled" and offers the default 3 in —
+  a sight height that is probably not yours. Fill it in rather than accepting.
+- **Answering *Yes* to a reticle's zero after setting your own.** It overwrites the zero distance and the
+  zero ammunition; answer *No* to keep yours.
 - **Twist entered, bullet dimensions not.** Spin drift and aerodynamic jump still do not happen; the
   twist alone is not enough.
 - **Sight height measured to the wrong place.** Centre of bore to centre of tube.

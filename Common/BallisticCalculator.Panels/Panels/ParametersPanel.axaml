@@ -50,8 +50,21 @@
       <NumericUpDown Grid.Column="1"
                  x:Name="VClicksControl" x:FieldModifier="internal"
                  HorizontalAlignment="Left" Width="120"
-                 Minimum="-200" Maximum="200" Increment="1" FormatString="0" Value="0"
+                 Minimum="-2000" Maximum="2000" Increment="1" FormatString="0" Value="0"
                  FontSize="{DynamicResource AppFontSize}"/>
+    </Grid>
+
+    <!-- The marks of the reticle's custom vertical turret scale (e.g. a range drum); shown only when the
+         reticle has one. Picking a mark dials its clicks into V-Clicks. -->
+    <Grid ColumnDefinitions="100,*"
+          x:Name="TurretMarkRow" x:FieldModifier="internal" IsVisible="False">
+      <TextBlock Grid.Column="0" Text="Turret Mark:"
+                 VerticalAlignment="Center"
+                 FontSize="{DynamicResource AppFontSize}"/>
+      <ComboBox Grid.Column="1"
+                x:Name="TurretMarkCombo" x:FieldModifier="internal"
+                HorizontalAlignment="Left" MinWidth="120"
+                FontSize="{DynamicResource AppFontSize}"/>
     </Grid>
 
     <!-- Horizontal clicks dialed for the shot -->
@@ -62,7 +75,7 @@
       <NumericUpDown Grid.Column="1"
                  x:Name="HClicksControl" x:FieldModifier="internal"
                  HorizontalAlignment="Left" Width="120"
-                 Minimum="-200" Maximum="200" Increment="1" FormatString="0" Value="0"
+                 Minimum="-2000" Maximum="2000" Increment="1" FormatString="0" Value="0"
                  FontSize="{DynamicResource AppFontSize}"/>
     </Grid>
 

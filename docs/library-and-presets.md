@@ -5,13 +5,13 @@ nav_order: 24
 
 # Ammunition library and presets
 
-**Goal of this article:** stop re-typing. Three things can be saved and reused — loads, sights and barrels
-— and they work in three different ways.
+**Goal of this article:** stop re-typing. Loads and barrels can be saved and reused, and they work in
+different ways; the sight now comes with the [reticle](rifle-tab.md#the-reticle).
 
 | What | Where it lives | How it is edited |
 |---|---|---|
 | **Loads** | One `.ammox` file per load, anywhere (`data/ammo` by default) | `Load` / `Save` on the Ammunition tab |
-| **Sight presets** | Entries in `user-dictionaries.xml`, beside the executable | `Tools → Edit Sights…` |
+| **Sight presets** | Entries in `user-dictionaries.xml`, beside the executable — no longer used | — |
 | **Barrel presets** | The same file | `Tools → Edit Barrels…` |
 
 ## The ammunition library is a folder of files
@@ -45,31 +45,17 @@ Three things worth knowing about a folder-of-files library:
 
 ## Sight presets
 
-`Tools → Edit Sights…` edits the named sights that fill the [Rifle tab](rifle-tab.md#presets-and-where-they-come-from)'s
-dropdown. A list on the left, the selected entry's fields on the right, **Add**, **Delete** and **Reset**
-beneath, and **OK** / **Cancel**.
-
-**Reset** replaces the sight list with the presets the application ships with, leaving your barrels alone.
-It only changes what is on screen — nothing is written until **OK**, so **Cancel** undoes it.
-
-| Field | What it does |
-|---|---|
-| **Name** | What appears in the dropdown |
-| **Sight Height** | Above the bore, centre to centre |
-| **H Click** / **V Click** | Your turret's click size, in whatever angular unit the turret is marked in |
-| **Default Zero** | Optional — and it **writes itself into the Zero tab** when the preset is chosen |
-
-That last field is the one to be careful with, in both directions: it is genuinely useful (most rifles have
-a habitual zero), and it silently **overwrites** the zero distance you may already have typed. If you build
-presets, decide deliberately whether each one carries a default zero.
-
-Worth building one preset per rifle you actually shoot, rather than per scope model: the sight height
-depends on the mount, which is part of the rifle.
+**Sight presets are no longer used.** The Rifle tab picks the [reticle](rifle-tab.md#the-reticle) of the
+scope instead, which fills the sight height and click values and offers its own zero; a reticle of your own,
+with your scope's sight height and clicks, is made in the [Reticle Editor](reticle-editor.md). The presets
+stay in the dictionary file, untouched, but there is no longer an editor for them and nothing selects them.
 
 ## Barrel presets
 
-`Tools → Edit Barrels…` is the same shape — including its own **Reset**, which restores the shipped
-barrels and leaves your sights alone — with two fields:
+`Tools → Edit Barrels…` edits the named barrels: a list on the left, the selected entry's fields on the
+right, **Add**, **Delete** and **Reset** beneath, and **OK** / **Cancel**. **Reset** replaces the list with
+the barrels the application ships with; it only changes what is on screen — nothing is written until
+**OK**, so **Cancel** undoes it. Two fields:
 
 | Field | What it does |
 |---|---|
@@ -82,8 +68,8 @@ Both matter: the rate scales spin drift, the direction decides which way it goes
 
 ## One file, and an update cannot touch it
 
-Both editors read and write the **same** file, and saving from either writes the whole thing — sights and
-barrels together. That file is **`user-dictionaries.xml`, beside the executable**, not the
+The barrel editor reads and writes this file, and saving writes the whole thing — the old sight presets
+along with the barrels, unchanged. That file is **`user-dictionaries.xml`, beside the executable**, not the
 `data/dictionaries.xml` that ships with the application. Three consequences:
 
 - **It is plain XML and easy to read.** `<sight name="…" sight-height="2.6in" default-zero="100m"

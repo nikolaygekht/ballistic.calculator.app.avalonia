@@ -1,27 +1,34 @@
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 using BallisticCalculator;
+using BallisticCalculator.Panels.Services;
+using BallisticCalculator.Reticle.Data;
+using BallisticCalculator.Serialization;
 using BallisticCalculator.Types;
 using Gehtsoft.Measurements;
 using System;
+using System.IO;
 
 namespace BallisticCalculator.Panels.Panels;
 
 /// <summary>
-/// Rifle inputs: the sight (height + H/V clicks) and the barrel rifling (twist step + direction).
-/// Zero distance, impact offsets and the zeroing conditions live on the separate Zero panel.
-/// Sight and barrel presets from <see cref="BallisticDictionary"/> prefill these fields; picking a
-/// sight preset also raises <see cref="ZeroDistanceSuggested"/> so the host can set the zero distance.
+/// Rifle inputs: the reticle of the scope, the sight (height + H/V clicks) and the barrel rifling (twist
+/// step + direction). Zero distance, impact offsets and the zeroing conditions live on the separate Zero panel.
+/// Picking a reticle ("Select Reticle...") fills the sight height and click values it carries and raises
+/// <see cref="ReticleSelected"/>, so the host can offer the reticle's zeroing data; barrel presets from
+/// <see cref="BallisticDictionary"/> prefill the rifling. The sight presets are kept in the dictionary but no
+/// longer offered.
 /// </summary>
 public partial class RiflePanel : UserControl
 {
     private MeasurementSystem _measurementSystem = MeasurementSystem.Metric;
     private BallisticDictionary _dictionary = BallisticDictionary.Empty;
     private bool _applyingPreset;
+    private ReticleDefinition? _reticle;
 
-    // The presets currently reflected by the fields; the combos revert to "(select)" only once a
+    // The preset currently reflected by the fields; the combo reverts to "(select)" only once a
     // field no longer matches its preset (i.e. the user edited it), not merely because a field
     // raised a change while the preset was being applied.
-    private SightDictionaryEntry? _sightPreset;
     private BarrelDictionaryEntry? _barrelPreset;
 
     public RiflePanel()
@@ -50,25 +57,30 @@ public partial class RiflePanel : UserControl
 
     public bool IsEmpty => SightHeightControl.IsEmpty;
 
+    /// <summary>Used by "Select Reticle..." to pick the reticle file.</summary>
+    public IFileDialogService? FileDialogService { get; set; }
+
+    /// <summary>
+    /// The reticle of the scope, or null. Setting it only attaches it (restoring a saved shot must not
+    /// overwrite fields edited after the reticle was picked); picking one with "Select Reticle..." also
+    /// fills the fields, see <see cref="SelectReticle"/>.
+    /// </summary>
+    public ReticleDefinition? Reticle
+    {
+        get => _reticle;
+        set
+        {
+            _reticle = value;
+            ReticleNameText.Text = value == null ? "(none)" : (string.IsNullOrWhiteSpace(value.Name) ? "(unnamed)" : value.Name);
+            ClearReticleButton.IsEnabled = value != null;
+            ReticleChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
     /// <summary>The sight (height + optional clicks), or null when the sight height is not set.</summary>
     public Sight? Sight
     {
-        get
-        {
-            var sightHeight = SightHeightControl.GetValue<DistanceUnit>();
-            if (sightHeight == null)
-                return null;
-
-            var vClick = VerticalClickControl.IsEmpty ? null : VerticalClickControl.GetValue<AngularUnit>();
-            var hClick = HorizontalClickControl.IsEmpty ? null : HorizontalClickControl.GetValue<AngularUnit>();
-
-            return new Sight()
-            {
-                SightHeight = sightHeight.Value,
-                VerticalClick = vClick,
-                HorizontalClick = hClick,
-            };
-        }
+        get => BuildSight(SightHeightControl.GetValue<DistanceUnit>());
         set
         {
             if (value == null)
@@ -142,10 +154,13 @@ public partial class RiflePanel : UserControl
     public event EventHandler? Changed;
 
     /// <summary>
-    /// Raised when a sight preset with a default zero distance is selected, so the host can prefill
-    /// the zero distance on the Zero panel.
+    /// Raised when the user picks a reticle (not when one is restored), after the sight fields are filled,
+    /// so the host can offer the reticle's zeroing data.
     /// </summary>
-    public event EventHandler<Measurement<DistanceUnit>>? ZeroDistanceSuggested;
+    public event EventHandler<ReticleDefinition>? ReticleSelected;
+
+    /// <summary>Raised whenever <see cref="Reticle"/> is set, picked, restored or cleared alike.</summary>
+    public event EventHandler? ReticleChanged;
 
     #endregion
 
@@ -186,12 +201,6 @@ public partial class RiflePanel : UserControl
         _dictionary = dictionary;
 
         _applyingPreset = true;
-        SightPresetCombo.Items.Clear();
-        SightPresetCombo.Items.Add("(select)");
-        foreach (var sight in _dictionary.Sights)
-            SightPresetCombo.Items.Add(sight.Name);
-        SightPresetCombo.SelectedIndex = 0;
-
         BarrelPresetCombo.Items.Clear();
         BarrelPresetCombo.Items.Add("(select)");
         foreach (var barrel in _dictionary.Barrels)
@@ -208,8 +217,10 @@ public partial class RiflePanel : UserControl
         RiflingStepControl.Changed += OnFieldChanged;
 
         RiflingDirectionCombo.SelectionChanged += OnRiflingDirectionChanged;
-        SightPresetCombo.SelectionChanged += OnSightPresetChanged;
         BarrelPresetCombo.SelectionChanged += OnBarrelPresetChanged;
+
+        SelectReticleButton.Click += OnSelectReticle;
+        ClearReticleButton.Click += OnClearReticle;
     }
 
     /// <summary>
@@ -219,18 +230,10 @@ public partial class RiflePanel : UserControl
     /// </summary>
     private void OnFieldChanged(object? sender, EventArgs e)
     {
-        if (!_applyingPreset)
+        if (!_applyingPreset && sender == RiflingStepControl)
         {
-            if (sender == SightHeightControl || sender == HorizontalClickControl || sender == VerticalClickControl)
-            {
-                if (_sightPreset != null && !SightMatches(_sightPreset))
-                    ClearPreset(SightPresetCombo, ref _sightPreset);
-            }
-            else if (sender == RiflingStepControl)
-            {
-                if (_barrelPreset != null && !BarrelMatches(_barrelPreset))
-                    ClearPreset(BarrelPresetCombo, ref _barrelPreset);
-            }
+            if (_barrelPreset != null && !BarrelMatches(_barrelPreset))
+                ClearPreset(BarrelPresetCombo, ref _barrelPreset);
         }
         Changed?.Invoke(this, EventArgs.Empty);
     }
@@ -246,14 +249,6 @@ public partial class RiflePanel : UserControl
         }
     }
 
-    private bool SightMatches(SightDictionaryEntry preset)
-    {
-        var height = SightHeightControl.IsEmpty ? (Measurement<DistanceUnit>?)null : SightHeightControl.GetValue<DistanceUnit>();
-        return CloseDistance(height, preset.SightHeight) &&
-               CloseAngular(VerticalClick, preset.VerticalClick) &&
-               CloseAngular(HorizontalClick, preset.HorizontalClick);
-    }
-
     private bool BarrelMatches(BarrelDictionaryEntry preset)
     {
         var rifling = Rifling;
@@ -267,13 +262,6 @@ public partial class RiflePanel : UserControl
         if (a == null && b == null) return true;
         if (a == null || b == null) return false;
         return Math.Abs(a.Value.In(DistanceUnit.Millimeter) - b.Value.In(DistanceUnit.Millimeter)) < 0.05;
-    }
-
-    private static bool CloseAngular(Measurement<AngularUnit>? a, Measurement<AngularUnit>? b)
-    {
-        if (a == null && b == null) return true;
-        if (a == null || b == null) return false;
-        return Math.Abs(a.Value.In(AngularUnit.Radian) - b.Value.In(AngularUnit.Radian)) < 1e-6;
     }
 
     #endregion
@@ -302,13 +290,13 @@ public partial class RiflePanel : UserControl
 
     public void Clear()
     {
-        _sightPreset = null;
         _barrelPreset = null;
 
         _applyingPreset = true;
-        SightPresetCombo.SelectedIndex = 0;
         BarrelPresetCombo.SelectedIndex = 0;
         _applyingPreset = false;
+
+        Reticle = null;
 
         SightHeightControl.Value = null;
         HorizontalClickControl.Value = null;
@@ -317,9 +305,90 @@ public partial class RiflePanel : UserControl
         RiflingStepControl.Value = null;
     }
 
+    /// <summary>
+    /// Makes <paramref name="reticle"/> the scope's reticle the way picking it does: fills the sight height and
+    /// click values the reticle carries (a value it lacks leaves the field as it is; the rifling is never
+    /// touched, a reticle's rifling is an assumed barrel) and raises <see cref="ReticleSelected"/>.
+    /// </summary>
+    public void SelectReticle(ReticleDefinition reticle)
+    {
+        Reticle = reticle;
+
+        if (reticle.SightHeight.HasValue)
+            SightHeightControl.SetValue(reticle.SightHeight.Value);
+        if (reticle.VerticalClick.HasValue)
+            VerticalClickControl.SetValue(reticle.VerticalClick.Value);
+        if (reticle.HorizontalClick.HasValue)
+            HorizontalClickControl.SetValue(reticle.HorizontalClick.Value);
+
+        ReticleSelected?.Invoke(this, reticle);
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// The sight with an empty sight height replaced by <paramref name="sightHeight"/>; the click values are kept
+    /// as entered.
+    /// </summary>
+    public Sight SightWithDefaultHeight(Measurement<DistanceUnit> sightHeight)
+        => BuildSight(SightHeightControl.GetValue<DistanceUnit>() ?? sightHeight)!;
+
+    private Sight? BuildSight(Measurement<DistanceUnit>? sightHeight)
+    {
+        if (sightHeight == null)
+            return null;
+
+        var vClick = VerticalClickControl.IsEmpty ? null : VerticalClickControl.GetValue<AngularUnit>();
+        var hClick = HorizontalClickControl.IsEmpty ? null : HorizontalClickControl.GetValue<AngularUnit>();
+
+        return new Sight()
+        {
+            SightHeight = sightHeight.Value,
+            VerticalClick = vClick,
+            HorizontalClick = hClick,
+        };
+    }
+
     #endregion
 
     #region Event Handlers
+
+    private async void OnSelectReticle(object? sender, RoutedEventArgs e)
+    {
+        if (FileDialogService == null)
+            return;
+
+        var path = await FileDialogService.OpenFileAsync(new FileDialogOptions
+        {
+            Title = "Select Reticle",
+            DefaultExtension = ".reticle",
+            InitialDirectory = DataFolders.Reticles,
+            Filters = { new Services.FileDialogFilter("Reticles", "reticle") },
+        });
+        if (path == null)
+            return;
+
+        ReticleDefinition reticle;
+        try
+        {
+            using var fs = File.OpenRead(path);
+            reticle = fs.BallisticXmlDeserialize<ReticleDefinition>();
+        }
+        catch (Exception ex)
+        {
+            // Shown where the name goes; the reticle in use, if any, stays and is named.
+            ReticleNameText.Text = $"Error: {ex.Message}" +
+                                   (_reticle == null ? "" : $" (still using {_reticle.Name})");
+            return;
+        }
+
+        SelectReticle(reticle);
+    }
+
+    private void OnClearReticle(object? sender, RoutedEventArgs e)
+    {
+        Reticle = null;
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
 
     private void OnRiflingDirectionChanged(object? sender, SelectionChangedEventArgs e)
     {
@@ -330,40 +399,6 @@ public partial class RiflePanel : UserControl
                 ClearPreset(BarrelPresetCombo, ref _barrelPreset);
             Changed?.Invoke(this, EventArgs.Empty);
         }
-    }
-
-    private void OnSightPresetChanged(object? sender, SelectionChangedEventArgs e)
-    {
-        if (_applyingPreset)
-            return;
-
-        var index = SightPresetCombo.SelectedIndex - 1; // 0 == "(select)"
-        if (index < 0 || index >= _dictionary.Sights.Count)
-        {
-            _sightPreset = null;
-            return;
-        }
-
-        var preset = _dictionary.Sights[index];
-
-        _applyingPreset = true;
-        SightHeightControl.SetValue(preset.SightHeight);
-        if (preset.VerticalClick.HasValue)
-            VerticalClickControl.SetValue(preset.VerticalClick.Value);
-        else
-            VerticalClickControl.Value = null;
-        if (preset.HorizontalClick.HasValue)
-            HorizontalClickControl.SetValue(preset.HorizontalClick.Value);
-        else
-            HorizontalClickControl.Value = null;
-        _applyingPreset = false;
-
-        _sightPreset = preset;
-
-        if (preset.DefaultZero.HasValue)
-            ZeroDistanceSuggested?.Invoke(this, preset.DefaultZero.Value);
-
-        Changed?.Invoke(this, EventArgs.Empty);
     }
 
     private void OnBarrelPresetChanged(object? sender, SelectionChangedEventArgs e)

@@ -89,7 +89,7 @@ twist rate. Sight height matters at every range; the rifling is what makes **spi
 the answer.
 
 📖 **[The Rifle tab](rifle-tab.md)** — sight height and what it does to the trajectory's shape,
-presets, click values, and the three inputs spin drift needs.
+the reticle, click values, and the three inputs spin drift needs.
 
 ### 5. Zero — where the rifle is sighted in *(defaults to 100 yd / 100 m)*
 

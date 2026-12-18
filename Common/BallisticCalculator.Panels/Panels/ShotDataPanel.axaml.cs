@@ -1,9 +1,12 @@
 using Avalonia.Controls;
 using BallisticCalculator;
 using BallisticCalculator.Panels.Services;
+using BallisticCalculator.Reticle.Data;
 using BallisticCalculator.Types;
 using Gehtsoft.Measurements;
 using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace BallisticCalculator.Panels.Panels;
 
@@ -27,8 +30,16 @@ public partial class ShotDataPanel : UserControl
         {
             AmmoLibPanel.FileDialogService = value;
             ZeroSubPanel.FileDialogService = value;
+            RifleSubPanel.FileDialogService = value;
         }
     }
+
+    /// <summary>
+    /// Asks the user whether to apply a picked reticle's zeroing data to the Zero tab; gets the question,
+    /// answers true to apply. A panel cannot show a window, so the host supplies it; when null, the zeroing
+    /// data is not applied.
+    /// </summary>
+    public Func<string, Task<bool>>? ConfirmReticleZeroing { get; set; }
 
     public MeasurementSystem MeasurementSystem
     {
@@ -66,6 +77,7 @@ public partial class ShotDataPanel : UserControl
                 Winds = WindSubPanel.Winds,
                 Parameters = parameters,
                 Zeroing = ZeroSubPanel.Zeroing,
+                Reticle = RifleSubPanel.Reticle,
             };
         }
         set
@@ -102,8 +114,11 @@ public partial class ShotDataPanel : UserControl
                 ZeroSubPanel.Zeroing = value.Zeroing;
             }
 
+            // Restoring only attaches the reticle: the sight and zero above are what was saved.
+            RifleSubPanel.Reticle = value.Reticle;
+
             // Parameters must be set AFTER the rifle: V/H clicks are converted to angles using
-            // the sight's click sizes, which come from the RiflePanel.
+            // the sight's click sizes, and the turret marks come from the reticle, both on the RiflePanel.
             ParametersSubPanel.Parameters = value.Parameters;
         }
     }
@@ -113,9 +128,10 @@ public partial class ShotDataPanel : UserControl
     /// and the zero distance + impact offsets (Zero panel). Returns null when the sight or the zero
     /// distance is missing.
     /// </summary>
-    private Rifle? BuildRifle()
+    private Rifle? BuildRifle() => BuildRifle(RifleSubPanel.Sight);
+
+    private Rifle? BuildRifle(Sight? sight)
     {
-        var sight = RifleSubPanel.Sight;
         var zeroDistance = ZeroSubPanel.ZeroDistance;
         if (sight == null || zeroDistance == null)
             return null;
@@ -209,8 +225,15 @@ public partial class ShotDataPanel : UserControl
             // user to stare at a tab whose every field was filled in.
             if (RifleSubPanel.Sight == null)
             {
-                if (RifleSubPanel.IsEmpty) emptyPanels.Add("Rifle");
-                else incompletePanels.Add("Rifle");
+                if (RifleSubPanel.IsEmpty)
+                {
+                    // "Empty" means no sight height; the click values and the twist may be filled, and
+                    // accepting the defaults must not discard them.
+                    emptyPanels.Add("Rifle");
+                    rifle = BuildRifle(RifleSubPanel.SightWithDefaultHeight(ShotDefaults.SightHeight));
+                }
+                else
+                    incompletePanels.Add("Rifle");
             }
 
             // The zero distance has no default, so an empty Zero tab cannot be waved through with
@@ -223,8 +246,16 @@ public partial class ShotDataPanel : UserControl
         var parameters = ParametersSubPanel.Parameters;
         if (parameters == null)
         {
-            if (ParametersSubPanel.IsEmpty) emptyPanels.Add("Parameters");
-            else incompletePanels.Add("Parameters");
+            if (ParametersSubPanel.IsEmpty)
+            {
+                // "Empty" means no range and no step; the rest of the tab (dialled clicks, a turret mark, the
+                // shot angle, Coriolis) may well be filled, and accepting the defaults must not discard it.
+                emptyPanels.Add("Parameters");
+                parameters = ParametersSubPanel.ParametersWithDefaultRange(
+                    ShotDefaults.MaximumDistance(MeasurementSystem), ShotDefaults.Step(MeasurementSystem));
+            }
+            else
+                incompletePanels.Add("Parameters");
         }
 
         var shotData = new ShotData()
@@ -235,9 +266,48 @@ public partial class ShotDataPanel : UserControl
             Winds = WindSubPanel.Winds,
             Parameters = parameters,
             Zeroing = ZeroSubPanel.Zeroing,
+            Reticle = RifleSubPanel.Reticle,
         };
 
         return (shotData, emptyPanels, incompletePanels, problems);
+    }
+
+    /// <summary>
+    /// The question offering a reticle's zeroing data, naming what would be set; null when the reticle has
+    /// none (no zero distance, vertical offset or ammunition).
+    /// </summary>
+    public static string? DescribeReticleZeroing(ReticleDefinition reticle)
+    {
+        var parts = new List<string>();
+        if (reticle.ZeroDistance.HasValue)
+            parts.Add($"zero distance {reticle.ZeroDistance.Value}");
+        if (reticle.VerticalOffset.HasValue)
+            parts.Add($"vertical offset {reticle.VerticalOffset.Value}");
+        if (reticle.Ammunition != null)
+            parts.Add($"zero ammunition {reticle.Ammunition.Weight}, {reticle.Ammunition.BallisticCoefficient}, " +
+                      $"{reticle.Ammunition.MuzzleVelocity}");
+        if (parts.Count == 0)
+            return null;
+
+        return $"The reticle \"{reticle.Name}\" is made for:\n\n" + string.Join("\n", parts) +
+               "\n\nApply this to the Zero tab?";
+    }
+
+    /// <summary>
+    /// Sets the Zero tab from the reticle's zeroing data: the zero distance, the vertical offset (the horizontal
+    /// one stays) and the zero ammunition — the reticle's ammunition is what it was zeroed with, not the shot's.
+    /// A value the reticle lacks leaves the field as it is.
+    /// </summary>
+    public void ApplyReticleZeroing(ReticleDefinition reticle)
+    {
+        var zeroing = ZeroSubPanel.Zeroing ?? new ZeroingData();
+        if (reticle.ZeroDistance.HasValue)
+            zeroing.Distance = reticle.ZeroDistance;
+        if (reticle.VerticalOffset.HasValue)
+            zeroing.VerticalOffset = reticle.VerticalOffset;
+        if (reticle.Ammunition != null)
+            zeroing.Ammunition = reticle.Ammunition;
+        ZeroSubPanel.Zeroing = zeroing;
     }
 
     public void Clear()
@@ -268,8 +338,18 @@ public partial class ShotDataPanel : UserControl
         ZeroSubPanel.Changed += OnChildChanged;
         ParametersSubPanel.Changed += OnChildChanged;
 
-        // A sight preset can carry a default zero distance; forward it to the Zero panel.
-        RifleSubPanel.ZeroDistanceSuggested += (_, distance) => ZeroSubPanel.SetZeroDistance(distance);
+        // A picked reticle can carry zeroing data; offer it for the Zero tab.
+        RifleSubPanel.ReticleSelected += OnReticleSelected;
+    }
+
+    private async void OnReticleSelected(object? sender, ReticleDefinition reticle)
+    {
+        var question = DescribeReticleZeroing(reticle);
+        if (question == null || ConfirmReticleZeroing == null)
+            return;
+
+        if (await ConfirmReticleZeroing(question))
+            ApplyReticleZeroing(reticle);
     }
 
     private void OnChildChanged(object? sender, EventArgs e)

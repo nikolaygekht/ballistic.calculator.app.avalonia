@@ -288,6 +288,104 @@ public class ShotDataPanelValidationTests
 
     #endregion
 
+    #region Defaults fill only what is missing
+
+    /// <summary>
+    /// "Use default values?" on an empty range and step must default those two and nothing else: the dialled
+    /// clicks (a turret mark), the shot angle and the Coriolis inputs on the same tab are the user's.
+    /// </summary>
+    [AvaloniaFact]
+    public void Validate_RangeAndStepEmpty_DefaultsThemAndKeepsTheRestOfTheTab()
+    {
+        // Arrange
+        var panel = new ShotDataPanel { MeasurementSystem = MeasurementSystem.Metric };
+        panel.ShotData = CreateShotData();
+        var parameters = panel.ParametersSubPanel;
+        parameters.MaxRangeControl.Value = null;
+        parameters.StepControl.Value = null;
+        parameters.VClicksControl.Value = 20m;
+        parameters.HClicksControl.Value = -4m;
+        parameters.AngleControl.SetValue(new Measurement<AngularUnit>(15, AngularUnit.Degree));
+        parameters.CoriolisCheckBox.IsChecked = true;
+        parameters.LatitudeControl.SetValue(new Measurement<AngularUnit>(45, AngularUnit.Degree));
+
+        // Act
+        var (shotData, empty, incomplete, problems) = panel.Validate();
+
+        // Assert
+        empty.Should().Contain("Parameters");
+        incomplete.Should().BeEmpty();
+        problems.Should().BeEmpty();
+        var result = shotData!.Parameters!;
+        result.MaximumDistance.Should().Be(new Measurement<DistanceUnit>(1000, DistanceUnit.Meter));
+        result.Step.Should().Be(new Measurement<DistanceUnit>(100, DistanceUnit.Meter));
+        result.ShotDropAdjustment!.Value.In(AngularUnit.MOA).Should().BeApproximately(5, 1e-9, "20 clicks of 0.25 MOA");
+        result.ShotWindageAdjustment!.Value.In(AngularUnit.MOA).Should().BeApproximately(-1, 1e-9);
+        result.ShotAngle!.Value.In(AngularUnit.Degree).Should().BeApproximately(15, 1e-9);
+        result.Latitude!.Value.In(AngularUnit.Degree).Should().BeApproximately(45, 1e-9);
+    }
+
+    [AvaloniaFact]
+    public void Validate_RangeAndStepEmpty_Imperial_DefaultsInYards()
+    {
+        // Arrange
+        var panel = new ShotDataPanel { MeasurementSystem = MeasurementSystem.Imperial };
+        panel.ShotData = CreateShotData();
+        panel.ParametersSubPanel.MaxRangeControl.Value = null;
+        panel.ParametersSubPanel.StepControl.Value = null;
+
+        // Act
+        var result = panel.Validate().ShotData!.Parameters!;
+
+        // Assert
+        result.MaximumDistance.Should().Be(new Measurement<DistanceUnit>(1000, DistanceUnit.Yard));
+        result.Step.Should().Be(new Measurement<DistanceUnit>(100, DistanceUnit.Yard));
+    }
+
+    /// <summary>An empty sight height defaults to 3 in; the clicks and the twist on the same tab stay.</summary>
+    [AvaloniaFact]
+    public void Validate_SightHeightEmpty_DefaultsItAndKeepsClicksAndTwist()
+    {
+        // Arrange
+        var panel = new ShotDataPanel { MeasurementSystem = MeasurementSystem.Imperial };
+        panel.ShotData = CreateShotData();
+        panel.RifleSubPanel.Rifling = new Rifling(new Measurement<DistanceUnit>(10, DistanceUnit.Inch), TwistDirection.Right);
+        panel.RifleSubPanel.SightHeightControl.Value = null;
+
+        // Act
+        var (shotData, empty, incomplete, problems) = panel.Validate();
+
+        // Assert
+        empty.Should().Contain("Rifle");
+        incomplete.Should().BeEmpty();
+        problems.Should().BeEmpty();
+        var weapon = shotData!.Weapon!;
+        weapon.Sight.SightHeight.Should().Be(new Measurement<DistanceUnit>(3, DistanceUnit.Inch));
+        weapon.Sight.VerticalClick.Should().Be(new Measurement<AngularUnit>(0.25, AngularUnit.MOA));
+        weapon.Sight.HorizontalClick.Should().Be(new Measurement<AngularUnit>(0.25, AngularUnit.MOA));
+        weapon.Rifling!.RiflingStep.Should().Be(new Measurement<DistanceUnit>(10, DistanceUnit.Inch));
+        weapon.Zero.Distance.Should().Be(new Measurement<DistanceUnit>(100, DistanceUnit.Yard));
+    }
+
+    [AvaloniaFact]
+    public void Validate_OnlyStepEmpty_IsIncompleteNotDefaulted()
+    {
+        // Arrange
+        var panel = new ShotDataPanel { MeasurementSystem = MeasurementSystem.Metric };
+        panel.ShotData = CreateShotData();
+        panel.ParametersSubPanel.StepControl.Value = null;
+
+        // Act
+        var (shotData, empty, incomplete, _) = panel.Validate();
+
+        // Assert
+        incomplete.Should().Contain("Parameters");
+        empty.Should().NotContain("Parameters");
+        shotData!.Parameters.Should().BeNull();
+    }
+
+    #endregion
+
     private static ShotData CreateShotData(bool withClicks = true)
     {
         Measurement<AngularUnit>? click = withClicks

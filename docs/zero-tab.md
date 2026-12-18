@@ -39,9 +39,9 @@ alt="The Zero tab: zero distance, shot angle, impact offset at zero with V and H
 | Other atmosphere for zero | — | — | Group: different air, with its own *Reset to Standard* |
 | Wind at zero | — | — | Group: there was a wind while zeroing |
 
-Left completely empty, the tab defaults to **100 yd** or **100 m**. If you picked a sight preset on the
-[Rifle tab](rifle-tab.md#presets-and-where-they-come-from), the zero distance may already be filled in —
-presets carry one, and selecting a preset overwrites this field.
+Left completely empty, the tab defaults to **100 yd** or **100 m**. If you picked a reticle on the
+[Rifle tab](rifle-tab.md#the-reticle) that names the zero it was made for, you were asked whether to apply
+it here: *Yes* sets the zero distance, the vertical offset and the other ammunition for zero.
 
 ## Scenario 1: the ordinary zero
 
@@ -185,7 +185,8 @@ afternoon differed from the shot you are computing, one number is the whole trut
   distance"*, with what to change — zero it closer, or give it more velocity or a better coefficient. It is
   a plain message, not a crash report, because it is a number you can fix rather than a fault in the
   application.
-- **The sight preset overwrites the zero distance.** Pick the preset first, then set the distance.
+- **A reticle's zero overwrites yours.** Picking a reticle with a zero asks first; answer *No* to keep
+  the distance and ammunition you entered.
 - **The tab scrolls.** The zero atmosphere and the zeroing wind are below the fold; if you cannot find
   them, scroll.
 - **Zero shot angle versus shot angle.** This tab's angle describes the zeroing; the Parameters tab's

@@ -8,16 +8,25 @@
 
   <StackPanel Spacing="4">
 
-    <!-- Sight preset (from data/dictionaries.xml) -->
-    <Grid ColumnDefinitions="110,*">
-      <TextBlock Grid.Column="0" Text="Sight Preset:"
+    <!-- Reticle: picking one fills the sight height and click values it carries. The sight presets of
+         data/dictionaries.xml are no longer offered here. -->
+    <Grid ColumnDefinitions="110,*,Auto,Auto">
+      <TextBlock Grid.Column="0" Text="Reticle:"
                  VerticalAlignment="Center"
                  FontWeight="Bold"
                  FontSize="{DynamicResource AppFontSize}"/>
-      <ComboBox Grid.Column="1"
-                x:Name="SightPresetCombo" x:FieldModifier="internal"
-                HorizontalAlignment="Stretch"
-                FontSize="{DynamicResource AppFontSize}"/>
+      <TextBlock Grid.Column="1"
+                 x:Name="ReticleNameText" x:FieldModifier="internal"
+                 Text="(none)" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                 FontSize="{DynamicResource AppFontSize}"/>
+      <Button Grid.Column="2" Content="Select Reticle..."
+              x:Name="SelectReticleButton" x:FieldModifier="internal"
+              Margin="5,0,0,0"
+              FontSize="{DynamicResource AppFontSize}"/>
+      <Button Grid.Column="3" Content="Clear"
+              x:Name="ClearReticleButton" x:FieldModifier="internal"
+              IsEnabled="False" Margin="5,0,0,0"
+              FontSize="{DynamicResource AppFontSize}"/>
     </Grid>
 
     <!-- Sight Height -->

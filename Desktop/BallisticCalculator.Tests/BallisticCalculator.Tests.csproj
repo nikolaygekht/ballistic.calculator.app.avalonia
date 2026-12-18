@@ -31,4 +31,13 @@
     <ProjectReference Include="..\BallisticCalculator\BallisticCalculator.csproj" />
   </ItemGroup>
 
+  <!-- The shipped reticles, so every one can be round-tripped through the trajectory file. -->
+  <ItemGroup>
+    <Content Include="..\..\data\reticle\**\*.reticle">
+      <Link>data\reticle\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Visible>false</Visible>
+    </Content>
+  </ItemGroup>
+
 </Project>

@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using BallisticCalculator.Reticle.Data;
 using BallisticCalculator.Types;
 using Gehtsoft.Measurements;
 using System;
@@ -10,6 +11,11 @@ namespace BallisticCalculator.Panels.Panels;
 public partial class ParametersPanel : UserControl
 {
     private MeasurementSystem _measurementSystem = MeasurementSystem.Metric;
+    private RiflePanel? _riflePanel;
+
+    // The marks listed in TurretMarkCombo after "(none)", and the scale they belong to.
+    private readonly List<TurretMark> _turretMarks = new();
+    private TurretScale? _turretScale;
 
     public ParametersPanel()
     {
@@ -35,64 +41,38 @@ public partial class ParametersPanel : UserControl
     }
 
     /// <summary>
-    /// Reference to the RiflePanel, used to convert V/H clicks to an angle via the sight's click sizes.
+    /// Reference to the RiflePanel, used to convert V/H clicks to an angle via the sight's click sizes, and
+    /// to offer the marks of its reticle's custom vertical turret scale.
     /// </summary>
-    public RiflePanel? RiflePanel { get; set; }
+    public RiflePanel? RiflePanel
+    {
+        get => _riflePanel;
+        set
+        {
+            if (_riflePanel != null)
+            {
+                _riflePanel.Changed -= OnRiflePanelChanged;
+                _riflePanel.ReticleChanged -= OnRiflePanelChanged;
+            }
+            _riflePanel = value;
+            if (_riflePanel != null)
+            {
+                _riflePanel.Changed += OnRiflePanelChanged;
+                _riflePanel.ReticleChanged += OnRiflePanelChanged;
+            }
+            RefreshTurretMarks();
+        }
+    }
 
     public bool IsEmpty => MaxRangeControl.IsEmpty && StepControl.IsEmpty;
 
+    /// <summary>
+    /// The shot parameters, or null while the maximum range or the step is missing. To default those two and
+    /// keep the rest of the tab, use <see cref="ParametersWithDefaultRange"/>.
+    /// </summary>
     public ShotParameters? Parameters
     {
-        get
-        {
-            var maxRange = MaxRangeControl.GetValue<DistanceUnit>();
-            var step = StepControl.GetValue<DistanceUnit>();
-
-            if (maxRange == null || step == null)
-                return null;
-
-            var parms = new ShotParameters()
-            {
-                MaximumDistance = maxRange.Value,
-                Step = step.Value,
-            };
-
-            if (!AngleControl.IsEmpty)
-            {
-                var angle = AngleControl.GetValue<AngularUnit>();
-                if (angle != null)
-                    parms.ShotAngle = angle.Value;
-            }
-
-            // Dialed clicks -> angular adjustment (needs the sight's click size). These are
-            // passed separately from the shot angle and accumulate on top of the zero.
-            parms.ShotDropAdjustment = ClicksToAngle((double)(VClicksControl.Value ?? 0), RiflePanel?.VerticalClick);
-            parms.ShotWindageAdjustment = ClicksToAngle((double)(HClicksControl.Value ?? 0), RiflePanel?.HorizontalClick);
-
-            // Coriolis / Eötvös inputs, only when enabled.
-            if (CoriolisCheckBox.IsChecked == true)
-            {
-                if (!AzimuthControl.IsEmpty)
-                {
-                    var azimuth = AzimuthControl.GetValue<AngularUnit>();
-                    if (azimuth != null)
-                        parms.BarrelAzimuth = azimuth.Value;
-                }
-
-                // Latitude magnitude (0-90) + N/S hemisphere -> signed degrees (North +, South -).
-                double latMagnitude = 0;
-                if (!LatitudeControl.IsEmpty)
-                {
-                    var latitude = LatitudeControl.GetValue<AngularUnit>();
-                    if (latitude != null)
-                        latMagnitude = latitude.Value.In(AngularUnit.Degree);
-                }
-                var south = LatitudeHemisphere.SelectedIndex == 1;
-                parms.Latitude = new Measurement<AngularUnit>(south ? -latMagnitude : latMagnitude, AngularUnit.Degree);
-            }
-
-            return parms;
-        }
+        get => BuildParameters(MaxRangeControl.GetValue<DistanceUnit>(), StepControl.GetValue<DistanceUnit>());
         set
         {
             if (value == null)
@@ -150,6 +130,63 @@ public partial class ParametersPanel : UserControl
         }
     }
 
+    /// <summary>
+    /// The shot parameters with an empty maximum range or step replaced by the given defaults; everything else
+    /// on the tab — dialled clicks, shot angle, Coriolis inputs — is kept as entered.
+    /// </summary>
+    public ShotParameters ParametersWithDefaultRange(Measurement<DistanceUnit> maximumDistance,
+                                                     Measurement<DistanceUnit> step)
+        => BuildParameters(MaxRangeControl.GetValue<DistanceUnit>() ?? maximumDistance,
+                           StepControl.GetValue<DistanceUnit>() ?? step)!;
+
+    private ShotParameters? BuildParameters(Measurement<DistanceUnit>? maxRange, Measurement<DistanceUnit>? step)
+    {
+        if (maxRange == null || step == null)
+            return null;
+
+        var parms = new ShotParameters()
+        {
+            MaximumDistance = maxRange.Value,
+            Step = step.Value,
+        };
+
+        if (!AngleControl.IsEmpty)
+        {
+            var angle = AngleControl.GetValue<AngularUnit>();
+            if (angle != null)
+                parms.ShotAngle = angle.Value;
+        }
+
+        // Dialed clicks -> angular adjustment (needs the sight's click size). These are
+        // passed separately from the shot angle and accumulate on top of the zero.
+        parms.ShotDropAdjustment = ClicksToAngle((double)(VClicksControl.Value ?? 0), RiflePanel?.VerticalClick);
+        parms.ShotWindageAdjustment = ClicksToAngle((double)(HClicksControl.Value ?? 0), RiflePanel?.HorizontalClick);
+
+        // Coriolis / Eötvös inputs, only when enabled.
+        if (CoriolisCheckBox.IsChecked == true)
+        {
+            if (!AzimuthControl.IsEmpty)
+            {
+                var azimuth = AzimuthControl.GetValue<AngularUnit>();
+                if (azimuth != null)
+                    parms.BarrelAzimuth = azimuth.Value;
+            }
+
+            // Latitude magnitude (0-90) + N/S hemisphere -> signed degrees (North +, South -).
+            double latMagnitude = 0;
+            if (!LatitudeControl.IsEmpty)
+            {
+                var latitude = LatitudeControl.GetValue<AngularUnit>();
+                if (latitude != null)
+                    latMagnitude = latitude.Value.In(AngularUnit.Degree);
+            }
+            var south = LatitudeHemisphere.SelectedIndex == 1;
+            parms.Latitude = new Measurement<AngularUnit>(south ? -latMagnitude : latMagnitude, AngularUnit.Degree);
+        }
+
+        return parms;
+    }
+
     #endregion
 
     #region Events
@@ -193,7 +230,12 @@ public partial class ParametersPanel : UserControl
         MaxRangeControl.Changed += (s, e) => Changed?.Invoke(this, EventArgs.Empty);
         StepControl.Changed += (s, e) => Changed?.Invoke(this, EventArgs.Empty);
         AngleControl.Changed += (s, e) => Changed?.Invoke(this, EventArgs.Empty);
-        VClicksControl.ValueChanged += (s, e) => Changed?.Invoke(this, EventArgs.Empty);
+        VClicksControl.ValueChanged += (s, e) =>
+        {
+            ShowTurretMarkOfClicks();
+            Changed?.Invoke(this, EventArgs.Empty);
+        };
+        TurretMarkCombo.SelectionChanged += OnTurretMarkSelected;
         HClicksControl.ValueChanged += (s, e) => Changed?.Invoke(this, EventArgs.Empty);
 
         AzimuthControl.Changed += (s, e) =>
@@ -276,6 +318,109 @@ public partial class ParametersPanel : UserControl
     #endregion
 
     #region Private Methods
+
+    private void OnRiflePanelChanged(object? sender, EventArgs e) => RefreshTurretMarks();
+
+    /// <summary>
+    /// Rebuilds the turret mark list from the reticle's vertical scale. The row is hidden when there is no scale
+    /// (or its zero mark names no mark, so no mark means anything); the list is disabled until the sight has a
+    /// vertical click size, since a mark is dialled in clicks.
+    /// </summary>
+    private void RefreshTurretMarks()
+    {
+        var scale = _riflePanel?.Reticle?.VerticalScale;
+        var marks = new List<TurretMark>();
+        if (scale != null)
+        {
+            try
+            {
+                foreach (var mark in scale.Marks)
+                {
+                    if (mark == null) continue;
+                    scale.MarkAdjustment(mark); // throws when the zero mark is missing
+                    marks.Add(mark);
+                }
+            }
+            catch (InvalidOperationException)
+            {
+                marks.Clear();
+            }
+        }
+
+        bool same = ReferenceEquals(scale, _turretScale) && marks.Count == _turretMarks.Count;
+        for (int i = 0; same && i < marks.Count; i++)
+            same = ReferenceEquals(marks[i], _turretMarks[i]);
+
+        if (!same)
+        {
+            _turretScale = scale;
+            _turretMarks.Clear();
+            _turretMarks.AddRange(marks);
+            TurretMarkCombo.Items.Clear();
+            TurretMarkCombo.Items.Add("(none)");
+            foreach (var mark in marks)
+                TurretMarkCombo.Items.Add(mark.Name);
+            TurretMarkRow.IsVisible = marks.Count > 0;
+            ToolTip.SetTip(TurretMarkCombo, scale?.Name);
+        }
+
+        TurretMarkCombo.IsEnabled = MarkClickSize() != null;
+        ShowTurretMarkOfClicks();
+    }
+
+    /// <summary>The vertical click size, when it is usable to dial a mark.</summary>
+    private Measurement<AngularUnit>? MarkClickSize()
+    {
+        var click = _riflePanel?.VerticalClick;
+        return click == null || click.Value.Value == 0 ? null : click;
+    }
+
+    /// <summary>The whole clicks that dial <paramref name="mark"/>, rounded away from zero at a half.</summary>
+    private decimal ClicksOfMark(TurretMark mark, Measurement<AngularUnit> click)
+    {
+        var adjustment = _turretScale!.MarkAdjustment(mark);
+        return (decimal)Math.Round(adjustment.In(click.Unit) / click.Value, MidpointRounding.AwayFromZero);
+    }
+
+    /// <summary>Selects the mark whose clicks are dialled, or "(none)" when no mark matches.</summary>
+    private void ShowTurretMarkOfClicks()
+    {
+        if (_turretMarks.Count == 0)
+            return;
+
+        int index = 0;
+        var click = MarkClickSize();
+        var clicks = VClicksControl.Value ?? 0;
+
+        // Two marks can round to the same clicks: the one picked stays picked.
+        int current = TurretMarkCombo.SelectedIndex;
+        if (click != null && current >= 1 && current <= _turretMarks.Count &&
+            ClicksOfMark(_turretMarks[current - 1], click.Value) == clicks)
+            return;
+
+        if (click != null)
+        {
+            for (int i = 0; i < _turretMarks.Count; i++)
+            {
+                if (ClicksOfMark(_turretMarks[i], click.Value) == clicks)
+                {
+                    index = i + 1;
+                    break;
+                }
+            }
+        }
+        TurretMarkCombo.SelectedIndex = index;
+    }
+
+    private void OnTurretMarkSelected(object? sender, SelectionChangedEventArgs e)
+    {
+        int index = TurretMarkCombo.SelectedIndex;
+        var click = MarkClickSize();
+        if (index < 1 || index > _turretMarks.Count || click == null)
+            return; // "(none)" only shows that the clicks are not on a mark
+
+        VClicksControl.Value = ClicksOfMark(_turretMarks[index - 1], click.Value);
+    }
 
     /// <summary>Convert a click count to an angular adjustment using the sight's click size.</summary>
     private static Measurement<AngularUnit>? ClicksToAngle(double clicks, Measurement<AngularUnit>? clickSize)

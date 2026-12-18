@@ -20,7 +20,10 @@ size printed underneath.*
 
 ## Choosing a reticle
 
-The view starts empty — the name reads **(none)** and there is nothing to draw on.
+The view starts empty — the name reads **(none)** and there is nothing to draw on — unless the shot has a
+reticle: one picked on the [Rifle tab](rifle-tab.md#the-reticle) opens here by itself. Loading another one
+here changes only this view, never the shot, and it stays while you edit the shot, unless you pick a
+different reticle for the shot.
 
 - **`Mil-Dot`** draws a standard mil-dot reticle in one click — 12 × 12 mrad, dots at whole
   **milliradians**, as a mil-dot reticle's should be. It is built in, so there is no file to find.

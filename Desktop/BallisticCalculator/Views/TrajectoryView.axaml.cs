@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using BallisticCalculator.Panels.Services;
+using BallisticCalculator.Reticle.Data;
 using BallisticCalculator.Types;
 using Gehtsoft.Measurements;
 
@@ -12,6 +13,10 @@ public partial class TrajectoryView : UserControl, ITrajectoryChildWindow
     private DropBase _dropBase = DropBase.SightLine;
     private TrajectoryChartMode _chartMode = TrajectoryChartMode.Drop;
     private ShotData? _shotData;
+
+    // The shot's reticle last opened in the reticle tab: a shot handed back with the same one (any edit in the
+    // shot dialog) must not replace a reticle the user loaded in this window.
+    private ReticleDefinition? _openedShotReticle;
     private TrajectoryPoint[]? _trajectory;
 
     public TrajectoryView()
@@ -79,6 +84,11 @@ public partial class TrajectoryView : UserControl, ITrajectoryChildWindow
         {
             _shotData = value;
             UpdateClickValues();
+            if (value?.Reticle != null && !ReferenceEquals(value.Reticle, _openedShotReticle))
+            {
+                _openedShotReticle = value.Reticle;
+                ReticleControl.Reticle = value.Reticle;
+            }
             ReticleControl.ShotData = value;
             SummaryControl.ShotData = value;
         }

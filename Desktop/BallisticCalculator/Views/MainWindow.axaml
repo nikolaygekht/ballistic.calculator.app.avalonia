@@ -98,7 +98,6 @@
 
             <!-- Tools Menu -->
             <MenuItem Header="_Tools">
-                <MenuItem Header="Edit _Sights..." x:Name="MenuToolsEditSights" />
                 <MenuItem Header="Edit _Barrels..." x:Name="MenuToolsEditBarrels" />
                 <Separator/>
                 <MenuItem Header="_Approximate Drag Table">

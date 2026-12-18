@@ -85,9 +85,7 @@ Two consequences of that rule are worth knowing, because both look like bugs and
 
 ### Reset
 
-Both `Tools → Edit Sights…` and `Tools → Edit Barrels…` have a **Reset** button. It replaces *that*
-list with the shipped presets and leaves the other one alone — resetting the sights does not touch your
-barrels.
+`Tools → Edit Barrels…` has a **Reset** button. It replaces the barrel list with the shipped presets.
 
 Reset only changes what is on screen. Nothing is written until you press **OK**, so **Cancel** undoes
 it. That is the way back from a list that has drifted, and the way to pick up corrections to presets you
